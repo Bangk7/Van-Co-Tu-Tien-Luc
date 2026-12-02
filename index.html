@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Vạn Cổ Tu Tiên Lục — 16-Bit Tiên Hiệp RPG</title>
+<link rel="icon" type="image/png" href="assets/bg/app_icon.png" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #0d0907; color: #f6e7c8;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  canvas { display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+
+  /* LOADING SCREEN */
+  #loading-screen {
+    position: fixed; inset: 0; z-index: 100;
+    background: #120b14 url('assets/bg/loading_bg.png') center/cover no-repeat;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    padding-bottom: 7vh;
+  }
+  #loading-screen::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(circle at center, rgba(15,10,20,0.15) 0%, rgba(10,6,14,0.78) 100%);
+  }
+  .load-box {
+    position: relative; z-index: 2; width: min(560px, 88vw);
+    background: rgba(24, 15, 11, 0.88); border: 2px solid #d4a44c;
+    border-radius: 10px; padding: 16px 22px; text-align: center;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.85), inset 0 0 18px rgba(212,164,76,0.25);
+  }
+  .load-title { font-size: 22px; font-weight: 800; color: #ffd97d; letter-spacing: 1px; margin-bottom: 8px; text-shadow: 0 2px 6px #000; }
+  .load-bar-bg { width: 100%; height: 14px; background: #1a100c; border: 1px solid #8c6228; border-radius: 7px; overflow: hidden; }
+  .load-bar-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #b87324, #ffd86b, #fff0b3); transition: width 0.15s; }
+  .load-txt { font-size: 13px; color: #d8c29d; margin-top: 7px; }
+
+  /* CHARACTER CREATION SCREEN */
+  #char-select-screen {
+    position: fixed; inset: 0; z-index: 90; display: none;
+    background: #140d0a url('assets/bg/char_select_bg.png') center/cover no-repeat;
+  }
+  #char-select-screen::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    box-shadow: inset 0 0 90px rgba(0,0,0,0.65);
+  }
+  .cs-header {
+    position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 5;
+    background: linear-gradient(180deg, rgba(42,24,14,0.94), rgba(22,12,8,0.94));
+    border: 2px solid #d8a548; border-radius: 8px; padding: 8px 28px;
+    text-align: center; box-shadow: 0 6px 20px rgba(0,0,0,0.75);
+  }
+  .cs-header h1 { font-size: clamp(18px, 2.5vw, 26px); color: #ffe08a; letter-spacing: 2px; text-shadow: 0 2px 4px #000; }
+  .cs-header p { font-size: 12px; color: #d4b88c; }
+
+  .cs-stage-canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none;
+  }
+
+  .cs-panel-left, .cs-panel-right {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 6;
+    width: min(300px, 31vw); max-height: 78vh; overflow-y: auto;
+    background: linear-gradient(180deg, rgba(34,20,13,0.92), rgba(19,11,8,0.94));
+    border: 2px solid #c6923a; border-radius: 10px; padding: 14px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.8), inset 0 0 16px rgba(212,164,76,0.18);
+  }
+  .cs-panel-left { left: 2.5vw; }
+  .cs-panel-right { right: 2.5vw; }
+
+  .cs-sec-title {
+    font-size: 14px; font-weight: 700; color: #ffd470;
+    border-bottom: 1px solid rgba(212,164,76,0.35); padding-bottom: 5px; margin-bottom: 10px;
+    text-transform: uppercase; letter-spacing: 0.8px;
+  }
+  .gender-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .g-btn {
+    padding: 9px 6px; border-radius: 7px; border: 2px solid #6f4c23;
+    background: #24150e; color: #d6be96; font-weight: 700; font-size: 13px; cursor: pointer;
+    transition: all 0.15s;
+  }
+  .g-btn.active {
+    border-color: #ffd66b; background: linear-gradient(180deg, #5c3718, #361e0c);
+    color: #fff3cc; box-shadow: 0 0 12px rgba(255,214,107,0.45);
+  }
+  .name-input-wrap { display: flex; gap: 6px; margin-bottom: 12px; }
+  .name-input {
+    flex: 1; min-width: 0; padding: 8px 10px; border-radius: 6px;
+    border: 1px solid #9e7132; background: #140c08; color: #ffe8b3;
+    font-size: 14px; font-weight: 600; outline: none;
+  }
+  .dice-btn {
+    padding: 0 10px; border-radius: 6px; border: 1px solid #c6923a;
+    background: #3d2412; color: #ffd97d; font-weight: 700; cursor: pointer;
+  }
+  .origin-grid { display: flex; flex-direction: column; gap: 6px; }
+  .origin-card {
+    padding: 8px 10px; border-radius: 7px; border: 1px solid #5e3f1d;
+    background: rgba(20,12,8,0.75); cursor: pointer; transition: 0.15s;
+  }
+  .origin-card.active {
+    border-color: #ffcf5c; background: rgba(84,50,20,0.65);
+    box-shadow: inset 0 0 10px rgba(255,207,92,0.3);
+  }
+  .origin-card .o-name { font-size: 13px; font-weight: 700; color: #ffdf8e; }
+  .origin-card .o-desc { font-size: 11px; color: #cbb28b; margin-top: 2px; }
+
+  .anim-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 12px; }
+  .anim-btn {
+    padding: 6px; border-radius: 6px; border: 1px solid #6b4922;
+    background: #1f130c; color: #e2caa2; font-size: 12px; cursor: pointer;
+  }
+  .anim-btn.active { border-color: #67e8f9; background: #12333d; color: #cffafe; font-weight: 700; }
+
+  .realm-preview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 12px; }
+  .rp-btn {
+    padding: 5px 3px; border-radius: 5px; border: 1px solid #593b1b;
+    background: #1b100a; color: #cbb28c; font-size: 11px; cursor: pointer; text-align: center;
+  }
+  .rp-btn.active { border-color: #ffd56b; background: #4a2c12; color: #fff0bd; font-weight: 700; }
+
+  .stat-line { display: flex; justify-content: space-between; font-size: 12px; padding: 3px 0; border-bottom: 1px dashed rgba(255,255,255,0.08); }
+  .stat-line span:last-child { color: #7ef9a9; font-weight: 700; }
+
+  .cs-footer {
+    position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 6;
+    display: flex; gap: 12px; align-items: center;
+  }
+  .start-btn {
+    padding: 12px 34px; border-radius: 9px; border: 2px solid #ffe28a;
+    background: linear-gradient(180deg, #b86f1e, #6e390c);
+    color: #fff8dc; font-size: 17px; font-weight: 800; letter-spacing: 1.2px;
+    cursor: pointer; box-shadow: 0 6px 24px rgba(0,0,0,0.85), 0 0 18px rgba(255,196,64,0.5);
+  }
+  .start-btn:active { transform: scale(0.97); }
+  .load-save-btn {
+    padding: 12px 20px; border-radius: 9px; border: 2px solid #5eead4;
+    background: linear-gradient(180deg, #134e4a, #0b2e2c);
+    color: #ccfbf1; font-size: 14px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.8);
+  }
+
+  /* GAME HUD */
+  #game-container { position: fixed; inset: 0; display: none; }
+  #game-canvas { width: 100%; height: 100%; }
+
+  .hud-top-left {
+    position: fixed; top: 10px; left: 10px; z-index: 20;
+    display: flex; align-items: center; gap: 10px;
+    background: linear-gradient(180deg, rgba(35,21,14,0.92), rgba(20,12,8,0.92));
+    border: 2px solid #c9963e; border-radius: 10px; padding: 8px 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.75);
+  }
+  .portrait-box {
+    width: 54px; height: 54px; border-radius: 8px; border: 2px solid #ffd56b;
+    background: radial-gradient(circle, #382315, #170e09); overflow: hidden; position: relative;
+  }
+  .portrait-box canvas { width: 100%; height: 100%; }
+  .bars-col { display: flex; flex-direction: column; gap: 4px; min-width: 175px; }
+  .char-title-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .char-name-txt { font-size: 13px; font-weight: 800; color: #ffe396; }
+  .realm-badge {
+    font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 10px;
+    background: #4a2a10; border: 1px solid #e0a948; color: #fff1c2;
+  }
+  .bar-wrap { position: relative; height: 12px; background: #140b08; border: 1px solid #6b4a23; border-radius: 6px; overflow: hidden; }
+  .bar-fill { height: 100%; transition: width 0.15s; }
+  .bar-hp { background: linear-gradient(90deg, #991b1b, #ef4444); }
+  .bar-mp { background: linear-gradient(90deg, #1d4ed8, #38bdf8); }
+  .bar-exp { background: linear-gradient(90deg, #b45309, #fbbf24); }
+  .bar-label {
+    position: absolute; inset: 0; font-size: 9px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; color: #fff; text-shadow: 0 1px 2px #000;
+  }
+  .curr-row { display: flex; gap: 10px; font-size: 11px; font-weight: 700; margin-top: 2px; }
+  .curr-nl { color: #fcd34d; }
+  .curr-lt { color: #67e8f9; }
+
+  .hud-top-right {
+    position: fixed; top: 10px; right: 10px; z-index: 20;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+  }
+  .minimap-box {
+    width: 132px; height: 92px; border-radius: 10px; border: 2px solid #c9963e;
+    background: rgba(16,10,8,0.92); overflow: hidden; position: relative;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.75);
+  }
+  .minimap-title {
+    position: absolute; top: 2px; left: 0; right: 0; text-align: center;
+    font-size: 10px; font-weight: 700; color: #ffe08a; background: rgba(0,0,0,0.55); pointer-events: none;
+  }
+  .menu-btns { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; max-width: 310px; }
+  .hud-btn {
+    padding: 6px 10px; border-radius: 7px; border: 1.5px solid #c6923a;
+    background: linear-gradient(180deg, #3b2314, #21120a); color: #ffe6ab;
+    font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,0.65);
+  }
+  .hud-btn:active { transform: scale(0.95); }
+  .hud-btn.glow { border-color: #34d399; box-shadow: 0 0 12px rgba(52,211,153,0.65); color: #a7f3d0; }
+
+  /* QUICK POTIONS */
+  .quick-bar {
+    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 20;
+    display: flex; gap: 8px; background: rgba(24,14,10,0.88);
+    border: 1.5px solid #9e7132; border-radius: 10px; padding: 6px 10px;
+  }
+  .q-slot {
+    width: 44px; height: 44px; border-radius: 7px; border: 1px solid #7c5625;
+    background: #170e09; position: relative; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .q-slot canvas { width: 34px; height: 34px; }
+  .q-cnt {
+    position: absolute; bottom: 1px; right: 3px; font-size: 10px; font-weight: 800;
+    color: #fff; text-shadow: 0 1px 2px #000;
+  }
+  .q-key { position: absolute; top: 1px; left: 3px; font-size: 9px; color: #d4b88c; }
+
+  /* TOUCH JOYSTICK & ACTION BUTTONS */
+  #joystick-zone {
+    position: fixed; bottom: 18px; left: 18px; width: 126px; height: 126px; z-index: 20;
+    border-radius: 50%; background: rgba(34,20,13,0.45); border: 2px solid rgba(212,164,76,0.45);
+    touch-action: none;
+  }
+  #joystick-knob {
+    position: absolute; left: 39px; top: 39px; width: 44px; height: 44px; border-radius: 50%;
+    background: radial-gradient(circle, #ffd56b, #9c621c); border: 2px solid #fff3cc;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.7); pointer-events: none;
+  }
+  .action-pad {
+    position: fixed; bottom: 18px; right: 18px; z-index: 20;
+    width: 168px; height: 168px; pointer-events: none;
+  }
+  .act-btn {
+    position: absolute; pointer-events: auto; border-radius: 50%;
+    border: 2px solid #e0a948; color: #fff8dc; font-weight: 800;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.8); cursor: pointer; touch-action: manipulation;
+  }
+  .act-btn:active { transform: scale(0.92); }
+  #btn-atk { right: 0; bottom: 0; width: 72px; height: 72px; background: radial-gradient(circle, #b91c1c, #5c0d0d); font-size: 14px; }
+  #btn-sk1 { right: 82px; bottom: 8px; width: 52px; height: 52px; background: radial-gradient(circle, #0284c7, #0c354d); font-size: 11px; }
+  #btn-sk2 { right: 64px; bottom: 72px; width: 52px; height: 52px; background: radial-gradient(circle, #7c3aed, #2e1065); font-size: 11px; }
+  #btn-med { right: 4px; bottom: 84px; width: 52px; height: 52px; background: radial-gradient(circle, #059669, #063829); font-size: 11px; }
+  #btn-fly { right: 122px; bottom: 64px; width: 44px; height: 44px; background: radial-gradient(circle, #d97706, #522905); font-size: 10px; }
+
+  /* MODAL WINDOWS */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 50; background: rgba(8,5,4,0.76);
+    display: none; align-items: center; justify-content: center; padding: 12px;
+  }
+  .modal-win {
+    width: min(760px, 95vw); max-height: 86vh; display: flex; flex-direction: column;
+    background: linear-gradient(180deg, #2b1910, #170d08);
+    border: 2.5px solid #d4a44c; border-radius: 12px;
+    box-shadow: 0 18px 48px rgba(0,0,0,0.92), inset 0 0 22px rgba(212,164,76,0.2);
+    overflow: hidden;
+  }
+  .modal-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 16px; background: linear-gradient(90deg, #472814, #2b170b);
+    border-bottom: 1.5px solid #b68332;
+  }
+  .modal-head h2 { font-size: 17px; color: #ffe08a; letter-spacing: 0.6px; }
+  .close-x {
+    width: 30px; height: 30px; border-radius: 6px; border: 1.5px solid #f87171;
+    background: #7f1d1d; color: #fff; font-weight: 800; cursor: pointer;
+  }
+  .modal-body { padding: 14px; overflow-y: auto; flex: 1; }
+
+  .inv-layout { display: grid; grid-template-columns: 230px 1fr; gap: 14px; }
+  @media (max-width: 640px) { .inv-layout { grid-template-columns: 1fr; } }
+  .equip-panel, .bag-panel {
+    background: rgba(16,9,6,0.75); border: 1px solid #6e4b23; border-radius: 8px; padding: 10px;
+  }
+  .equip-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .eq-slot {
+    padding: 6px; border-radius: 7px; border: 1px solid #6e4b23; background: #1e110a;
+    display: flex; align-items: center; gap: 7px; cursor: pointer; min-height: 48px;
+  }
+  .bag-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 7px; margin-top: 8px; }
+  .item-cell {
+    aspect-ratio: 1; border-radius: 7px; border: 1.5px solid #5c3d1c; background: #1a0f09;
+    position: relative; display: flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .item-cell.r-thuong { border-color: #9ca3af; }
+  .item-cell.r-hiem { border-color: #38bdf8; box-shadow: inset 0 0 8px rgba(56,189,248,0.28); }
+  .item-cell.r-cuc_pham { border-color: #c084fc; box-shadow: inset 0 0 10px rgba(192,132,252,0.35); }
+  .item-cell.r-truyen_thuyet { border-color: #fbbf24; box-shadow: inset 0 0 12px rgba(251,191,36,0.45); }
+  .item-cell canvas { width: 40px; height: 40px; }
+  .item-qty { position: absolute; bottom: 2px; right: 4px; font-size: 10px; font-weight: 800; color: #fff; text-shadow: 0 1px 2px #000; }
+
+  .item-detail-box {
+    margin-top: 10px; padding: 10px; border-radius: 8px; border: 1px solid #8c6228;
+    background: #1c1009; font-size: 12px;
+  }
+  .btn-row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .act-small {
+    padding: 6px 12px; border-radius: 6px; border: 1px solid #d4a44c;
+    background: #4d2c14; color: #ffe7a8; font-weight: 700; font-size: 12px; cursor: pointer;
+  }
+  .act-small.danger { border-color: #f87171; background: #6b1616; color: #fecaca; }
+
+  .map-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+  .map-card {
+    padding: 10px; border-radius: 8px; border: 1.5px solid #6e4b23; background: #1d110a;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+  }
+  .map-card.current { border-color: #34d399; background: #102a22; }
+  .log-toast {
+    position: fixed; top: 88px; left: 12px; z-index: 25; pointer-events: none;
+    display: flex; flex-direction: column; gap: 4px; max-width: 310px;
+  }
+  .toast-line {
+    font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 6px;
+    background: rgba(18,11,8,0.82); border-left: 3px solid #fbbf24; color: #fef3c7;
+    animation: fadeOut 3.5s forwards;
+  }
+  @keyframes fadeOut { 0%,75%{opacity:1;} 100%{opacity:0;} }
+</style>
+</head>
+<body>
+
+<!-- 1. LOADING SCREEN -->
+<div id="loading-screen">
+  <div class="load-box">
+    <div class="load-title">VẠN CỔ TU TIÊN LỤC</div>
+    <div class="load-bar-bg"><div class="load-bar-fill" id="load-fill"></div></div>
+    <div class="load-txt" id="load-txt">Đang nạp linh khí &amp; kho tàng bí cảnh...</div>
+  </div>
+</div>
+
+<!-- 2. CHARACTER SELECTION SCREEN -->
+<div id="char-select-screen">
+  <div class="cs-header">
+    <h1>KHỞI TẠO ĐẠO HỮU</h1>
+    <p>Chọn căn cốt, giới tính &amp; đạo hiệu trước khi bước vào con đường nghịch thiên cải mệnh</p>
+  </div>
+
+  <canvas id="cs-stage-canvas" class="cs-stage-canvas"></canvas>
+
+  <div class="cs-panel-left">
+    <div class="cs-sec-title">1. Giới Tính &amp; Đạo Hiệu</div>
+    <div class="gender-row">
+      <button class="g-btn active" id="btn-gender-male" onclick="selectGender('male')">♂ Nam Tu Sĩ</button>
+      <button class="g-btn" id="btn-gender-female" onclick="selectGender('female')">♀ Nữ Tu Sĩ</button>
+    </div>
+    <div class="name-input-wrap">
+      <input type="text" id="char-name-input" class="name-input" maxlength="16" value="Lăng Tiêu Tử" placeholder="Nhập đạo hiệu..." />
+      <button class="dice-btn" onclick="randomDaoName()" title="Đạo hiệu ngẫu nhiên">🎲</button>
+    </div>
+
+    <div class="cs-sec-title">2. Xuất Thân Linh Căn</div>
+    <div class="origin-grid" id="origin-list"></div>
+  </div>
+
+  <div class="cs-panel-right">
+    <div class="cs-sec-title">3. Xem Trước Pháp Tướng</div>
+    <div class="anim-row">
+      <button class="anim-btn active" onclick="setPreviewAnim('idle', this)">Đứng Yên</button>
+      <button class="anim-btn" onclick="setPreviewAnim('attack1', this)">Kiếm Quyết</button>
+      <button class="anim-btn" onclick="setPreviewAnim('meditation', this)">Đả Tọa</button>
+      <button class="anim-btn" onclick="setPreviewAnim('flying_sword', this)">Ngự Kiếm</button>
+    </div>
+
+    <div class="cs-sec-title">Y Phục 9 Đại Cảnh Giới</div>
+    <div class="realm-preview-grid" id="realm-outfit-btns"></div>
+
+    <div class="cs-sec-title">Chỉ Số Khởi Đầu (Luyện Khí 1)</div>
+    <div id="cs-base-stats"></div>
+  </div>
+
+  <div class="cs-footer">
+    <button class="start-btn" onclick="startNewGame()">⚔ BƯỚC VÀO TIÊN LỘ</button>
+    <button class="load-save-btn" id="btn-continue-save" style="display:none" onclick="continueSavedGame()">📜 TIẾP TỤC TU LUYỆN</button>
+  </div>
+</div>
+
+<!-- 3. MAIN GAME HUD & WORLD -->
+<div id="game-container">
+  <canvas id="game-canvas"></canvas>
+
+  <div class="hud-top-left">
+    <div class="portrait-box"><canvas id="portrait-canvas" width="64" height="64"></canvas></div>
+    <div class="bars-col">
+      <div class="char-title-row">
+        <span class="char-name-txt" id="hud-name">Lăng Tiêu Tử</span>
+        <span class="realm-badge" id="hud-realm">Luyện Khí tầng 1</span>
+      </div>
+      <div class="bar-wrap"><div class="bar-fill bar-hp" id="hud-hp-bar"></div><div class="bar-label" id="hud-hp-txt">122 / 122</div></div>
+      <div class="bar-wrap"><div class="bar-fill bar-mp" id="hud-mp-bar"></div><div class="bar-label" id="hud-mp-txt">66 / 66</div></div>
+      <div class="bar-wrap"><div class="bar-fill bar-exp" id="hud-exp-bar"></div><div class="bar-label" id="hud-exp-txt">0 / 50</div></div>
+      <div class="curr-row">
+        <span class="curr-nl" id="hud-nl">🪙 200 Ngân Lượng</span>
+        <span class="curr-lt" id="hud-lt">💎 50 Linh Thạch</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hud-top-right">
+    <div class="minimap-box">
+      <canvas id="minimap-canvas" width="132" height="92"></canvas>
+      <div class="minimap-title" id="minimap-zone-name">Thanh Ngưu Thôn (Vùng 1)</div>
+    </div>
+    <div class="menu-btns">
+      <button class="hud-btn" id="btn-breakthrough" onclick="openModal('realm')">⚡ Cảnh Giới</button>
+      <button class="hud-btn" onclick="openModal('bag')">🎒 Túi Đồ</button>
+      <button class="hud-btn" onclick="openModal('shop')">🏮 Tiên Phường</button>
+      <button class="hud-btn" onclick="openModal('map')">🗺️ Bí Cảnh</button>
+      <button class="hud-btn" onclick="toggleAutoFarm()" id="btn-auto">🤖 Tự Đánh: Tắt</button>
+    </div>
+  </div>
+
+  <div class="log-toast" id="log-toast"></div>
+
+  <div class="quick-bar" id="quick-bar"></div>
+
+  <div id="joystick-zone"><div id="joystick-knob"></div></div>
+  <div class="action-pad">
+    <button class="act-btn" id="btn-fly" onpointerdown="toggleFlyingSword()">Ngự Kiếm</button>
+    <button class="act-btn" id="btn-med" onpointerdown="toggleMeditation()">Đả Tọa</button>
+    <button class="act-btn" id="btn-sk2" onpointerdown="castSkill(2)">Thiên Lôi</button>
+    <button class="act-btn" id="btn-sk1" onpointerdown="castSkill(1)">Kiếm Khí</button>
+    <button class="act-btn" id="btn-atk" onpointerdown="triggerAttack()">CHÉM</button>
+  </div>
+</div>
+
+<!-- 4. UNIVERSAL MODAL WINDOW -->
+<div class="modal-backdrop" id="modal-backdrop" onclick="if(event.target===this) closeModal()">
+  <div class="modal-win">
+    <div class="modal-head">
+      <h2 id="modal-title">Cửa Sổ</h2>
+      <button class="close-x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script src="data/game_bundle.js"></script>
+<script>
+const GD = window.GAME_DATA;
+const LEVELS = GD.canh_gioi.levels;
+const REGIONS = GD.quai_vat.regions;
+const MONSTERS_DB = GD.quai_vat.monsters;
+const ITEMS_DB = GD.vat_pham.items;
+const MANIFEST = GD.sprites_manifest;
+const CHAR_OUTFITS = GD.char_outfits;
+const MAPS_META = GD.maps_manifest.maps;
+const ITEMS_SHEET = GD.items_sheet;
+const UI_META = GD.ui_manifest;
+
+const ORIGINS = [
+  { id: 'kiem_tu', name: 'Thiên Kiếm Linh Căn', desc: '+15% Công Kích, khởi đầu kèm Thanh Phong Kiếm', atkPct: 0.15, defPct: 0, hpPct: 0, mpPct: 0.05, starterWeapon: 'wp_t1_thuong' },
+  { id: 'the_tu',  name: 'Huyền Vũ Thánh Thể', desc: '+20% Sinh Lực, +15% Phòng Thủ', atkPct: 0, defPct: 0.15, hpPct: 0.20, mpPct: 0, starterWeapon: 'ar_t1_thuong' },
+  { id: 'linh_tu', name: 'Thái Ất Đạo Tâm', desc: '+25% Linh Lực, +10% Tốc Độ Hồi Khí & Tu Vi', atkPct: 0.05, defPct: 0.05, hpPct: 0, mpPct: 0.25, starterWeapon: 'rg_t1_thuong' }
+];
+
+const DAO_NAMES = [
+  'Lăng Tiêu Tử', 'Mộ Dung Tuyết', 'Trần Trường Sinh', 'Tô Mộng Dao',
+  'Lý Phàm Trần', 'Diệp Khuynh Thành', 'Cố Thanh Phong', 'Bạch Tiểu Thuần',
+  'Thẩm Lãng', 'Tần Vũ', 'Lâm Động', 'Tiêu Viêm'
+];
+
+// Asset loader
+const IMG_CACHE = {};
+function loadImg(src) {
+  if (IMG_CACHE[src]) return Promise.resolve(IMG_CACHE[src]);
+  return new Promise(res => {
+    const im = new Image();
+    im.onload = () => { IMG_CACHE[src] = im; res(im); };
+    im.onerror = () => { console.warn('Missing img:', src); res(null); };
+    im.src = src;
+  });
+}
+
+// Character creation state
+let csState = {
+  gender: 'male',
+  originId: 'kiem_tu',
+  previewAnim: 'idle',
+  previewRealm: 1,
+  frameIdx: 0,
+  frameTimer: 0
+};
+
+// Active Player & World state
+let player = null;
+let world = {
+  regionId: 1,
+  width: 2752,
+  height: 1536,
+  camX: 0,
+  camY: 0,
+  monsters: [],
+  npcs: [],
+  drops: [],
+  projectiles: [],
+  effects: [],
+  floats: [],
+  autoFarm: false,
+  selectedItemUid: null
+};
+
+const keys = {};
+let joyVec = { x: 0, y: 0, active: false };
+
+async function preloadCoreAssets() {
+  const urls = [
+    'assets/bg/char_select_bg.png',
+    'assets/icons/items_spritesheet.png',
+    'assets/characters/char_female/char_female_spritesheet.png',
+    'assets/effects/fx_kiem_khi/fx_kiem_khi_spritesheet.png',
+    'assets/effects/fx_loi_sam/fx_loi_sam_spritesheet.png',
+    'assets/effects/fx_hoi_phuc/fx_hoi_phuc_spritesheet.png',
+    'assets/effects/fx_kiem_quang/fx_kiem_quang_spritesheet.png'
+  ];
+  Object.keys(CHAR_OUTFITS.male_by_realm_id).forEach(cid => {
+    urls.push(`assets/characters/${cid}/${cid}_spritesheet.png`);
+  });
+  Object.keys(MANIFEST.npcs).forEach(nid => {
+    urls.push(`assets/npcs/${nid}/${nid}_spritesheet.png`);
+  });
+  Object.values(UI_META.npcs_hd).forEach(n => urls.push(n.file));
+  Object.values(MAPS_META).forEach(m => urls.push(`assets/maps/${m.file}`));
+
+  // Preload region 1 monsters immediately, others lazy-loaded on region switch
+  MONSTERS_DB.filter(m => m.region_id === 1).forEach(m => {
+    urls.push(`assets/monsters/${m.id}/${m.id}_spritesheet.png`);
+  });
+
+  let loaded = 0;
+  const fillEl = document.getElementById('load-fill');
+  const txtEl = document.getElementById('load-txt');
+  await Promise.all(urls.map(u => loadImg(u).then(() => {
+    loaded++;
+    const pct = Math.round((loaded / urls.length) * 100);
+    fillEl.style.width = pct + '%';
+    txtEl.textContent = `Đang ngưng tụ linh khí... ${pct}% (${loaded}/${urls.length})`;
+  })));
+
+  document.getElementById('loading-screen').style.display = 'none';
+  initCharSelectUI();
+}
+
+function initCharSelectUI() {
+  const csScreen = document.getElementById('char-select-screen');
+  csScreen.style.display = 'block';
+  if (localStorage.getItem('tutien_save_v1')) {
+    document.getElementById('btn-continue-save').style.display = 'inline-block';
+  }
+
+  const originWrap = document.getElementById('origin-list');
+  originWrap.innerHTML = ORIGINS.map(o => `
+    <div class="origin-card ${o.id === csState.originId ? 'active' : ''}" onclick="selectOrigin('${o.id}')">
+      <div class="o-name">${o.name}</div>
+      <div class="o-desc">${o.desc}</div>
+    </div>
+  `).join('');
+
+  const realmNames = ['Luyện Khí', 'Trúc Cơ', 'Kim Đan', 'Nguyên Anh', 'Hóa Thần', 'Luyện Hư', 'Hợp Thể', 'Đại Thừa', 'Độ Kiếp'];
+  const rpWrap = document.getElementById('realm-outfit-btns');
+  rpWrap.innerHTML = realmNames.map((rn, idx) => `
+    <button class="rp-btn ${idx + 1 === csState.previewRealm ? 'active' : ''}" onclick="setPreviewRealm(${idx + 1}, this)">${rn}</button>
+  `).join('');
+
+  updateCSStatsPreview();
+  requestAnimationFrame(loopCharSelectPreview);
+}
+
+function selectGender(g) {
+  csState.gender = g;
+  document.getElementById('btn-gender-male').classList.toggle('active', g === 'male');
+  document.getElementById('btn-gender-female').classList.toggle('active', g === 'female');
+}
+
+function randomDaoName() {
+  const cur = document.getElementById('char-name-input').value;
+  const pool = DAO_NAMES.filter(n => n !== cur);
+  document.getElementById('char-name-input').value = pool[Math.floor(Math.random() * pool.length)];
+}
+
+function selectOrigin(oid) {
+  csState.originId = oid;
+  initCharSelectUI();
+}
+
+function setPreviewAnim(anim, btn) {
+  csState.previewAnim = anim;
+  csState.frameIdx = 0;
+  document.querySelectorAll('.anim-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function setPreviewRealm(rId, btn) {
+  csState.previewRealm = rId;
+  document.querySelectorAll('.rp-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function getCharSheetId(gender, realmId) {
+  if (gender === 'female') return 'char_female';
+  const map = { 1:'char_white', 2:'char_blue', 3:'char_yellow', 4:'char_cyan', 5:'char_brown', 6:'char_red', 7:'char_purple', 8:'char_black', 9:'char_silver' };
+  return map[realmId] || 'char_white';
+}
+
+function updateCSStatsPreview() {
+  const base = LEVELS[0];
+  const orig = ORIGINS.find(o => o.id === csState.originId);
+  const hp = Math.round(base.hp * (1 + orig.hpPct));
+  const mp = Math.round(base.mp * (1 + orig.mpPct));
+  const atk = Math.round(base.attack * (1 + orig.atkPct));
+  const def = Math.round(base.defense * (1 + orig.defPct));
+  document.getElementById('cs-base-stats').innerHTML = `
+    <div class="stat-line"><span>Sinh Lực (HP)</span><span>${hp}</span></div>
+    <div class="stat-line"><span>Linh Lực (MP)</span><span>${mp}</span></div>
+    <div class="stat-line"><span>Công Kích</span><span>${atk}</span></div>
+    <div class="stat-line"><span>Phòng Thủ</span><span>${def}</span></div>
+    <div class="stat-line"><span>Cảnh Giới</span><span>${base.full_name}</span></div>
+  `;
+}
+
+let lastCSTime = 0;
+function loopCharSelectPreview(ts) {
+  if (document.getElementById('char-select-screen').style.display === 'none') return;
+  const dt = (ts - lastCSTime) / 1000;
+  lastCSTime = ts;
+
+  const canvas = document.getElementById('cs-stage-canvas');
+  if (canvas.width !== window.innerWidth || canvas.height !== window.innerHeight) {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  const sheetId = getCharSheetId(csState.gender, csState.previewRealm);
+  const meta = MANIFEST.characters[sheetId];
+  const img = IMG_CACHE[`assets/characters/${sheetId}/${sheetId}_spritesheet.png`];
+  const animData = meta.anims[csState.previewAnim] || meta.anims.idle;
+
+  csState.frameTimer += dt;
+  if (csState.frameTimer >= 0.12) {
+    csState.frameTimer = 0;
+    csState.frameIdx = (csState.frameIdx + 1) % animData.frames;
+  }
+
+  // Draw spiritual aura on the stone altar center
+  const cx = canvas.width * 0.5;
+  const cy = canvas.height * 0.67;
+  const pulse = 1 + Math.sin(ts * 0.004) * 0.08;
+  const grad = ctx.createRadialGradient(cx, cy, 10, cx, cy, 130 * pulse);
+  grad.addColorStop(0, 'rgba(255, 224, 120, 0.35)');
+  grad.addColorStop(0.5, 'rgba(94, 234, 212, 0.16)');
+  grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, 145 * pulse, 55 * pulse, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  if (img) {
+    const scale = Math.max(2.6, Math.min(3.6, canvas.height / 210));
+    const dw = meta.cell_w * scale;
+    const dh = meta.cell_h * scale;
+    const sx = csState.frameIdx * meta.cell_w;
+    const sy = animData.row * meta.cell_h;
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(img, sx, sy, meta.cell_w, meta.cell_h, cx - dw * 0.5, cy - dh * 0.86, dw, dh);
+  }
+
+  requestAnimationFrame(loopCharSelectPreview);
+}
+
+// Find item helper
+function getItemDef(id) {
+  return ITEMS_DB.find(i => i.id === id);
+}
+
+function startNewGame() {
+  const rawName = document.getElementById('char-name-input').value.trim();
+  const name = rawName || 'Vô Danh Đạo Hữu';
+  const orig = ORIGINS.find(o => o.id === csState.originId);
+
+  player = {
+    name,
+    gender: csState.gender,
+    originId: csState.originId,
+    level: 1,
+    exp: 0,
+    hp: 122,
+    mp: 66,
+    nganLuong: 300,
+    linhThach: 80,
+    x: 1376,
+    y: 1260,
+    dir: 'down',
+    anim: 'idle',
+    frame: 0,
+    frameTimer: 0,
+    atkCooldown: 0,
+    sk1Cooldown: 0,
+    sk2Cooldown: 0,
+    meditating: false,
+    flyingSword: false,
+    equip: { weapon: null, armor: null, hat: null, boots: null, ring: null },
+    bag: [
+      { uid: 'u1', id: 'dan_hoi_khi_t1', qty: 8 },
+      { uid: 'u2', id: 'dan_hoi_linh_t1', qty: 6 },
+      { uid: 'u3', id: 'dan_tu_khi_t1', qty: 3 },
+      { uid: 'u4', id: orig.starterWeapon, qty: 1 }
+    ]
+  };
+  // Auto-equip starter item
+  const stItem = player.bag.find(b => b.id === orig.starterWeapon);
+  if (stItem) equipItem(stItem.uid, true);
+
+  recalcPlayerStats(true);
+  enterGameWorld();
+}
+
+function continueSavedGame() {
+  const raw = localStorage.getItem('tutien_save_v1');
+  if (!raw) return;
+  player = JSON.parse(raw);
+  recalcPlayerStats(false);
+  enterGameWorld();
+  addToast('Đã khôi phục tiến trình tu luyện!');
+}
+
+function saveGame() {
+  if (!player) return;
+  localStorage.setItem('tutien_save_v1', JSON.stringify(player));
+}
+
+function recalcPlayerStats(fullHeal) {
+  const lv = LEVELS[player.level - 1] || LEVELS[LEVELS.length - 1];
+  const orig = ORIGINS.find(o => o.id === player.originId) || ORIGINS[0];
+  let bonusHp = 0, bonusMp = 0, bonusAtk = 0, bonusDef = 0;
+
+  Object.values(player.equip).forEach(eq => {
+    if (!eq) return;
+    const def = getItemDef(eq.id);
+    if (!def) return;
+    bonusHp += def.bonus_hp || 0;
+    bonusMp += def.bonus_mp || 0;
+    bonusAtk += def.bonus_attack || 0;
+    bonusDef += def.bonus_defense || 0;
+  });
+
+  player.maxHp = Math.round(lv.hp * (1 + orig.hpPct)) + bonusHp;
+  player.maxMp = Math.round(lv.mp * (1 + orig.mpPct)) + bonusMp;
+  player.attack = Math.round(lv.attack * (1 + orig.atkPct)) + bonusAtk;
+  player.defense = Math.round(lv.defense * (1 + orig.defPct)) + bonusDef;
+
+  if (fullHeal) {
+    player.hp = player.maxHp;
+    player.mp = player.maxMp;
+  } else {
+    player.hp = Math.min(player.hp, player.maxHp);
+    player.mp = Math.min(player.mp, player.maxMp);
+  }
+}
+
+function enterGameWorld() {
+  document.getElementById('char-select-screen').style.display = 'none';
+  document.getElementById('game-container').style.display = 'block';
+  loadRegion(1);
+  renderQuickBar();
+  updateHUD();
+  requestAnimationFrame(gameLoop);
+}
+
+async function loadRegion(regionId) {
+  world.regionId = regionId;
+  const reg = REGIONS.find(r => r.region_id === regionId) || REGIONS[0];
+  document.getElementById('minimap-zone-name').textContent = `${reg.name} (Vùng ${regionId})`;
+
+  const regMonsters = MONSTERS_DB.filter(m => m.region_id === regionId);
+  await Promise.all(regMonsters.map(m => loadImg(`assets/monsters/${m.id}/${m.id}_spritesheet.png`)));
+
+  player.x = 1376;
+  player.y = 1340;
+  world.monsters = [];
+  world.npcs = [];
+  world.drops = [];
+  world.projectiles = [];
+  world.effects = [];
+
+  // Spawn friendly NPCs in Region 1 (Thanh Ngưu Thôn)
+  if (regionId === 1) {
+    const villageNpcs = [
+      { id: 'npc_truong_thon', name: 'Trưởng Thôn', role: 'quest', x: 1220, y: 1220, hd: 'npc_hd_a_row0' },
+      { id: 'npc_thay_thuoc', name: 'Dược Sư', role: 'shop', x: 1520, y: 1230, hd: 'npc_hd_a_row1' },
+      { id: 'npc_tho_ren', name: 'Thợ Rèn Thần Binh', role: 'shop', x: 1120, y: 1350, hd: 'npc_hd_a_row2' },
+      { id: 'npc_dich_chuyen', name: 'Sứ Giả Truyền Tống', role: 'portal', x: 1620, y: 1340, hd: 'npc_hd_b_row0' }
+    ];
+    world.npcs = villageNpcs.map(n => ({ ...n, frame: 0, timer: 0 }));
+  } else {
+    // Portal NPC near spawn in outer realms
+    world.npcs = [
+      { id: 'npc_dich_chuyen', name: 'Trận Pháp Hồi Thành', role: 'portal', x: 1240, y: 1360, hd: 'npc_hd_b_row0', frame: 0, timer: 0 }
+    ];
+  }
+
+  // Spawn normal monsters across 4 hunting grounds + 1 Boss in northern arena
+  const normals = regMonsters.filter(m => !m.is_boss);
+  const boss = regMonsters.find(m => m.is_boss);
+  const camps = [
+    { cx: 680, cy: 980 },
+    { cx: 2060, cy: 980 },
+    { cx: 740, cy: 560 },
+    { cx: 2020, cy: 560 }
+  ];
+
+  camps.forEach((camp, cIdx) => {
+    for (let i = 0; i < 4; i++) {
+      const tpl = normals[(cIdx + i) % normals.length];
+      const ox = (Math.random() - 0.5) * 260;
+      const oy = (Math.random() - 0.5) * 190;
+      world.monsters.push(createMonsterInstance(tpl, camp.cx + ox, camp.cy + oy));
+    }
+  });
+
+  if (boss) {
+    world.monsters.push(createMonsterInstance(boss, 1376, 290));
+  }
+
+  addToast(`Đã tiến vào ${reg.name}!`);
+}
+
+function createMonsterInstance(tpl, x, y) {
+  return {
+    uid: 'm_' + Math.random().toString(36).slice(2, 9),
+    tpl,
+    spawnX: x,
+    spawnY: y,
+    x, y,
+    hp: tpl.hp,
+    maxHp: tpl.hp,
+    state: 'idle',
+    facing: 'left',
+    frame: 0,
+    frameTimer: Math.random() * 0.3,
+    atkCd: 0,
+    deadTimer: 0
+  };
+}
+
+function addToast(msg) {
+  const box = document.getElementById('log-toast');
+  const el = document.createElement('div');
+  el.className = 'toast-line';
+  el.textContent = msg;
+  box.appendChild(el);
+  if (box.children.length > 5) box.removeChild(box.firstChild);
+  setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 3500);
+}
+
+function spawnFloatText(x, y, text, color = '#fff') {
+  world.floats.push({ x, y, text, color, life: 1.0 });
+}
+
+function spawnEffect(fxId, x, y, scale = 1.0) {
+  const meta = MANIFEST.effects[fxId];
+  if (!meta) return;
+  world.effects.push({ fxId, x, y, scale, frame: 0, timer: 0, maxFrames: meta.frames });
+}
+
+// Combat & Skills
+function triggerAttack() {
+  if (!player || player.atkCooldown > 0) return;
+  player.meditating = false;
+  player.atkCooldown = 0.38;
+  player.anim = Math.random() < 0.5 ? 'attack1' : 'attack2';
+  player.frame = 0;
+
+  const range = 115;
+  let hitCount = 0;
+  world.monsters.forEach(m => {
+    if (m.hp <= 0) return;
+    const d = Math.hypot(m.x - player.x, m.y - player.y);
+    if (d <= range) {
+      damageMonster(m, player.attack, '#ffe08a');
+      hitCount++;
+    }
+  });
+  spawnEffect('fx_kiem_quang', player.x + (player.dir === 'left' ? -36 : 36), player.y - 24, 0.85);
+  if (hitCount === 0) {
+    // Launch small sword wave toward facing dir
+    const ang = dirToAngle(player.dir);
+    world.projectiles.push({
+      x: player.x, y: player.y - 24,
+      vx: Math.cos(ang) * 460, vy: Math.sin(ang) * 460,
+      dmg: Math.round(player.attack * 0.85),
+      fxId: 'fx_kiem_khi', life: 0.55
+    });
+  }
+}
+
+function castSkill(slot) {
+  if (!player) return;
+  player.meditating = false;
+  if (slot === 1) {
+    if (player.sk1Cooldown > 0) return addToast('Vạn Kiếm Quy Tông đang hồi chiêu!');
+    const cost = Math.max(10, Math.round(player.maxMp * 0.14));
+    if (player.mp < cost) return addToast('Không đủ Linh Lực!');
+    player.mp -= cost;
+    player.sk1Cooldown = 2.4;
+    player.anim = 'attack1';
+    player.frame = 0;
+    const target = findNearestMonster(380);
+    const ang = target ? Math.atan2(target.y - player.y, target.x - player.x) : dirToAngle(player.dir);
+    for (let s = -1; s <= 1; s++) {
+      const a = ang + s * 0.18;
+      world.projectiles.push({
+        x: player.x, y: player.y - 24,
+        vx: Math.cos(a) * 560, vy: Math.sin(a) * 560,
+        dmg: Math.round(player.attack * 1.45),
+        fxId: 'fx_kiem_khi', life: 0.85
+      });
+    }
+  } else if (slot === 2) {
+    if (player.sk2Cooldown > 0) return addToast('Cửu Tiêu Thần Lôi đang hồi chiêu!');
+    const cost = Math.max(18, Math.round(player.maxMp * 0.24));
+    if (player.mp < cost) return addToast('Không đủ Linh Lực!');
+    player.mp -= cost;
+    player.sk2Cooldown = 5.0;
+    player.anim = 'attack2';
+    player.frame = 0;
+    const target = findNearestMonster(340) || { x: player.x + 80, y: player.y };
+    spawnEffect('fx_loi_sam', target.x, target.y - 20, 1.35);
+    world.monsters.forEach(m => {
+      if (m.hp > 0 && Math.hypot(m.x - target.x, m.y - target.y) <= 165) {
+        damageMonster(m, Math.round(player.attack * 2.3), '#67e8f9');
+      }
+    });
+  }
+}
+
+function toggleMeditation() {
+  if (!player) return;
+  player.meditating = !player.meditating;
+  if (player.meditating) {
+    player.flyingSword = false;
+    player.anim = 'meditation';
+    spawnEffect('fx_hoi_phuc', player.x, player.y - 16, 0.9);
+    addToast('Bắt đầu đả tọa hấp thu thiên địa linh khí...');
+  }
+}
+
+function toggleFlyingSword() {
+  if (!player) return;
+  player.flyingSword = !player.flyingSword;
+  if (player.flyingSword) {
+    player.meditating = false;
+    addToast('Ngự Kiếm Phi Hành: Tốc độ di chuyển +65%!');
+  }
+}
+
+function toggleAutoFarm() {
+  world.autoFarm = !world.autoFarm;
+  const btn = document.getElementById('btn-auto');
+  btn.textContent = `🤖 Tự Đánh: ${world.autoFarm ? 'Bật' : 'Tắt'}`;
+  btn.classList.toggle('glow', world.autoFarm);
+}
+
+function dirToAngle(d) {
+  if (d === 'up') return -Math.PI / 2;
+  if (d === 'down') return Math.PI / 2;
+  if (d === 'left') return Math.PI;
+  return 0;
+}
+
+function findNearestMonster(maxDist = 9999) {
+  let best = null, bestD = maxDist;
+  world.monsters.forEach(m => {
+    if (m.hp <= 0) return;
+    const d = Math.hypot(m.x - player.x, m.y - player.y);
+    if (d < bestD) { bestD = d; best = m; }
+  });
+  return best;
+}
+
+function damageMonster(m, rawDmg, color) {
+  const dmg = Math.max(1, Math.round(rawDmg - m.tpl.defense * 0.45 + (Math.random() * 0.2 - 0.1) * rawDmg));
+  m.hp -= dmg;
+  spawnFloatText(m.x, m.y - (m.tpl.is_boss ? 90 : 42), `-${dmg}`, color);
+  if (m.hp <= 0) {
+    m.hp = 0;
+    m.state = 'death';
+    m.frame = 0;
+    m.deadTimer = m.tpl.respawn_sec || 30;
+    onMonsterKilled(m);
+  }
+}
+
+function onMonsterKilled(m) {
+  const tpl = m.tpl;
+  const orig = ORIGINS.find(o => o.id === player.originId) || ORIGINS[0];
+  const expGain = Math.round(tpl.exp_reward * (orig.id === 'linh_tu' ? 1.1 : 1.0));
+  gainExp(expGain);
+
+  const nl = tpl.ngan_luong_min + Math.floor(Math.random() * (tpl.ngan_luong_max - tpl.ngan_luong_min + 1));
+  player.nganLuong += nl;
+  spawnFloatText(m.x, m.y - 24, `+${expGain} Tu Vi | +${nl} NL`, '#fde047');
+
+  if (Math.random() * 100 < tpl.linh_thach_chance_pct) {
+    const lt = tpl.linh_thach_min + Math.floor(Math.random() * (tpl.linh_thach_max - tpl.linh_thach_min + 1));
+    player.linhThach += lt;
+    addToast(`Nhặt được ${lt} Linh Thạch từ ${tpl.name}!`);
+  }
+
+  // Drop table items
+  (tpl.drop_table || []).forEach(entry => {
+    if (Math.random() * 100 < entry.chance_pct) {
+      const qty = entry.min + Math.floor(Math.random() * (entry.max - entry.min + 1));
+      addItemToBag(entry.item_id, qty);
+      const def = getItemDef(entry.item_id);
+      if (def) addToast(`Rơi vật phẩm: ${def.name} x${qty}`);
+    }
+  });
+
+  // Equipment drop
+  if (Math.random() * 100 < (tpl.equip_drop_pct || 0)) {
+    const rarities = ['thuong', 'hiem', 'cuc_pham', 'truyen_thuyet'];
+    const minIdx = Math.max(0, rarities.indexOf(tpl.equip_min_rarity || 'thuong'));
+    const roll = Math.random();
+    const rIdx = Math.min(3, minIdx + (roll > 0.92 ? 2 : roll > 0.65 ? 1 : 0));
+    const chosenRarity = rarities[rIdx];
+    const pool = ITEMS_DB.filter(it => it.type === 'equipment' && it.tier === tpl.equip_tier && it.rarity === chosenRarity);
+    if (pool.length > 0) {
+      const eq = pool[Math.floor(Math.random() * pool.length)];
+      addItemToBag(eq.id, 1);
+      addToast(`✨ Rơi trang bị [${eq.rarity_name}]: ${eq.name}!`);
+    }
+  }
+  saveGame();
+}
+
+function gainExp(amt) {
+  const lv = LEVELS[player.level - 1];
+  if (!lv) return;
+  player.exp += amt;
+  while (player.level < LEVELS.length) {
+    const curLv = LEVELS[player.level - 1];
+    if (player.exp < curLv.exp_to_next) break;
+    if (curLv.is_breakthrough) {
+      player.exp = curLv.exp_to_next;
+      document.getElementById('btn-breakthrough').classList.add('glow');
+      addToast(`⚡ Tu vi đã đạt đỉnh ${curLv.full_name}! Hãy mở [Cảnh Giới] để Đột Phá!`);
+      break;
+    } else {
+      player.exp -= curLv.exp_to_next;
+      player.level++;
+      recalcPlayerStats(true);
+      const nextLv = LEVELS[player.level - 1];
+      spawnEffect('fx_hoi_phuc', player.x, player.y - 20, 1.3);
+      addToast(`🎉 Thăng cấp thành công: ${nextLv.full_name}!`);
+    }
+  }
+  renderQuickBar();
+}
+
+function attemptBreakthrough() {
+  const curLv = LEVELS[player.level - 1];
+  if (!curLv || !curLv.is_breakthrough || player.exp < curLv.exp_to_next) return;
+  const cost = curLv.breakthrough_cost_stone || 0;
+  if (player.linhThach < cost) {
+    addToast(`Cần ${cost} Linh Thạch để hộ pháp đột phá!`);
+    return;
+  }
+  player.linhThach -= cost;
+  const pct = curLv.breakthrough_success_pct || 80;
+  if (Math.random() * 100 <= pct) {
+    player.exp = 0;
+    player.level++;
+    recalcPlayerStats(true);
+    document.getElementById('btn-breakthrough').classList.remove('glow');
+    const nextLv = LEVELS[player.level - 1];
+    spawnEffect('fx_loi_sam', player.x, player.y - 25, 1.5);
+    addToast(`🌟 ĐỘT PHÁ ĐẠI CẢNH GIỚI THÀNH CÔNG: ${nextLv.full_name}!`);
+  } else {
+    player.exp = Math.round(curLv.exp_to_next * 0.7);
+    player.hp = Math.max(1, Math.round(player.hp * 0.5));
+    addToast(`💥 Độ kiếp thất bại! Tổn hao 30% tu vi & 50% sinh lực.`);
+  }
+  saveGame();
+  openModal('realm');
+}
+
+// Inventory & Equipment
+function addItemToBag(itemId, qty = 1) {
+  const def = getItemDef(itemId);
+  if (!def) return;
+  if (def.stackable) {
+    const existing = player.bag.find(b => b.id === itemId);
+    if (existing) { existing.qty += qty; renderQuickBar(); return; }
+  }
+  player.bag.push({ uid: 'u_' + Math.random().toString(36).slice(2, 9), id: itemId, qty });
+  renderQuickBar();
+}
+
+function equipItem(uid, silent = false) {
+  const idx = player.bag.findIndex(b => b.uid === uid);
+  if (idx === -1) return;
+  const entry = player.bag[idx];
+  const def = getItemDef(entry.id);
+  if (!def || def.type !== 'equipment') return;
+
+  const slot = def.slot;
+  const oldEq = player.equip[slot];
+  player.bag.splice(idx, 1);
+  if (oldEq) player.bag.push(oldEq);
+  player.equip[slot] = entry;
+
+  recalcPlayerStats(false);
+  if (!silent) {
+    addToast(`Đã trang bị ${def.name}`);
+    openModal('bag');
+  }
+}
+
+function unequipSlot(slot) {
+  const old = player.equip[slot];
+  if (!old) return;
+  player.equip[slot] = null;
+  player.bag.push(old);
+  recalcPlayerStats(false);
+  openModal('bag');
+}
+
+function useConsumable(uid) {
+  const idx = player.bag.findIndex(b => b.uid === uid);
+  if (idx === -1) return;
+  const entry = player.bag[idx];
+  const def = getItemDef(entry.id);
+  if (!def || def.type !== 'consumable') return;
+
+  if (def.effect_type === 'heal_hp') {
+    player.hp = Math.min(player.maxHp, player.hp + def.effect_value);
+    spawnFloatText(player.x, player.y - 45, `+${def.effect_value} HP`, '#4ade80');
+  } else if (def.effect_type === 'heal_mp') {
+    player.mp = Math.min(player.maxMp, player.mp + def.effect_value);
+    spawnFloatText(player.x, player.y - 45, `+${def.effect_value} MP`, '#38bdf8');
+  } else if (def.effect_type === 'add_exp') {
+    gainExp(def.effect_value);
+    spawnFloatText(player.x, player.y - 45, `+${def.effect_value} Tu Vi`, '#fbbf24');
+  }
+  spawnEffect('fx_hoi_phuc', player.x, player.y - 16, 0.85);
+  entry.qty--;
+  if (entry.qty <= 0) player.bag.splice(idx, 1);
+  renderQuickBar();
+  saveGame();
+}
+
+function drawItemIconToCanvas(canvas, iconKey) {
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const sheet = IMG_CACHE['assets/icons/items_spritesheet.png'];
+  const info = ITEMS_SHEET.icons[iconKey];
+  if (!sheet || !info) return;
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(sheet, info.x, info.y, 48, 48, 0, 0, canvas.width, canvas.height);
+}
+
+function renderQuickBar() {
+  if (!player) return;
+  const bar = document.getElementById('quick-bar');
+  const potions = player.bag.filter(b => {
+    const d = getItemDef(b.id);
+    return d && d.type === 'consumable';
+  }).slice(0, 4);
+
+  bar.innerHTML = potions.map((p, i) => `
+    <div class="q-slot" onclick="useConsumable('${p.uid}')">
+      <span class="q-key">${i + 1}</span>
+      <canvas id="q-cvs-${i}" width="48" height="48"></canvas>
+      <span class="q-cnt">${p.qty}</span>
+    </div>
+  `).join('');
+
+  potions.forEach((p, i) => {
+    const def = getItemDef(p.id);
+    const c = document.getElementById(`q-cvs-${i}`);
+    if (c && def) drawItemIconToCanvas(c, def.icon);
+  });
+}
+
+// Modals: Realm, Bag, Shop, Map
+function openModal(type) {
+  const bd = document.getElementById('modal-backdrop');
+  const title = document.getElementById('modal-title');
+  const body = document.getElementById('modal-body');
+  bd.style.display = 'flex';
+
+  if (type === 'realm') {
+    const curLv = LEVELS[player.level - 1];
+    const nextLv = LEVELS[player.level] || curLv;
+    title.textContent = '⚡ Cảnh Giới Tu Luyện & Độ Kiếp';
+    body.innerHTML = `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+        <div class="equip-panel">
+          <div class="cs-sec-title">Cảnh Giới Hiện Tại</div>
+          <div style="font-size:18px;font-weight:800;color:#ffd97d;margin-bottom:6px;">${curLv.full_name} (Cấp ${curLv.level}/81)</div>
+          <div class="stat-line"><span>Tu Vi</span><span>${player.exp} / ${curLv.exp_to_next}</span></div>
+          <div class="stat-line"><span>Sinh Lực Tối Đa</span><span>${player.maxHp}</span></div>
+          <div class="stat-line"><span>Linh Lực Tối Đa</span><span>${player.maxMp}</span></div>
+          <div class="stat-line"><span>Công Kích</span><span>${player.attack}</span></div>
+          <div class="stat-line"><span>Phòng Thủ</span><span>${player.defense}</span></div>
+        </div>
+        <div class="equip-panel">
+          <div class="cs-sec-title">Cảnh Giới Kế Tiếp</div>
+          <div style="font-size:18px;font-weight:800;color:#67e8f9;margin-bottom:6px;">${nextLv.full_name}</div>
+          <div class="stat-line"><span>Sinh Lực Cơ Bản</span><span>${nextLv.hp}</span></div>
+          <div class="stat-line"><span>Linh Lực Cơ Bản</span><span>${nextLv.mp}</span></div>
+          <div class="stat-line"><span>Công Kích Cơ Bản</span><span>${nextLv.attack}</span></div>
+          <div class="stat-line"><span>Phòng Thủ Cơ Bản</span><span>${nextLv.defense}</span></div>
+          ${curLv.is_breakthrough ? `
+            <div style="margin-top:8px;padding:8px;border-radius:6px;background:#3b1d0e;border:1px solid #f59e0b;font-size:12px;">
+              <div>🔥 Mốc Đột Phá Đại Cảnh Giới!</div>
+              <div>Tỷ lệ thành công: <b style="color:#4ade80">${curLv.breakthrough_success_pct}%</b> | Tiêu hao: <b style="color:#67e8f9">${curLv.breakthrough_cost_stone} Linh Thạch</b></div>
+              <button class="act-small" style="margin-top:6px;width:100%" onclick="attemptBreakthrough()">⚡ ĐỘT PHÁ NGAY</button>
+            </div>
+          ` : `<div style="margin-top:10px;font-size:12px;color:#cbb28c;">Tích lũy đủ Tu Vi sẽ tự động thăng tầng tiểu cảnh giới.</div>`}
+        </div>
+      </div>
+    `;
+  } else if (type === 'bag') {
+    title.textContent = '🎒 Hành Trang & Trang Bị Pháp Bảo';
+    const slots = [
+      { key: 'weapon', label: 'Vũ Khí' },
+      { key: 'armor', label: 'Đạo Bào' },
+      { key: 'hat', label: 'Đạo Quan' },
+      { key: 'boots', label: 'Linh Ngoa' },
+      { key: 'ring', label: 'Nhẫn Trữ Vật' }
+    ];
+    body.innerHTML = `
+      <div class="inv-layout">
+        <div class="equip-panel">
+          <div class="cs-sec-title">Trang Bị Đang Mặc</div>
+          <div class="equip-slots">
+            ${slots.map(s => {
+              const eq = player.equip[s.key];
+              const def = eq ? getItemDef(eq.id) : null;
+              return `<div class="eq-slot" onclick="unequipSlot('${s.key}')">
+                <canvas id="eq-c-${s.key}" width="48" height="48" style="width:34px;height:34px;background:#120906;border-radius:5px"></canvas>
+                <div><div style="font-size:11px;color:#cbb28c">${s.label}</div><div style="font-size:12px;font-weight:700;color:#ffe08a">${def ? def.name : 'Trống'}</div></div>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>
+        <div class="bag-panel">
+          <div class="cs-sec-title">Túi Đồ (${player.bag.length} vật phẩm)</div>
+          <div class="bag-grid">
+            ${player.bag.map(b => {
+              const def = getItemDef(b.id);
+              return `<div class="item-cell r-${def ? def.rarity : 'thuong'}" onclick="inspectBagItem('${b.uid}')">
+                <canvas id="bg-c-${b.uid}" width="48" height="48"></canvas>
+                ${b.qty > 1 ? `<span class="item-qty">${b.qty}</span>` : ''}
+              </div>`;
+            }).join('')}
+          </div>
+          <div id="bag-detail" class="item-detail-box">Chọn một vật phẩm trong túi để xem thuộc tính.</div>
+        </div>
+      </div>
+    `;
+    slots.forEach(s => {
+      const eq = player.equip[s.key];
+      const def = eq ? getItemDef(eq.id) : null;
+      const c = document.getElementById(`eq-c-${s.key}`);
+      if (c && def) drawItemIconToCanvas(c, def.icon);
+    });
+    player.bag.forEach(b => {
+      const def = getItemDef(b.id);
+      const c = document.getElementById(`bg-c-${b.uid}`);
+      if (c && def) drawItemIconToCanvas(c, def.icon);
+    });
+  } else if (type === 'shop') {
+    title.textContent = '🏮 Tiên Phường — Đan Dược & Thần Binh';
+    const curTier = Math.min(9, Math.ceil(player.level / 9));
+    const shopItems = ITEMS_DB.filter(it =>
+      (it.type === 'consumable' && it.tier <= curTier + 1) ||
+      (it.type === 'equipment' && it.tier === curTier && (it.rarity === 'thuong' || it.rarity === 'hiem'))
+    );
+    body.innerHTML = `
+      <div style="margin-bottom:10px;font-size:13px;">Tài sản hiện có: <b style="color:#fcd34d">${player.nganLuong} Ngân Lượng</b> | <b style="color:#67e8f9">${player.linhThach} Linh Thạch</b></div>
+      <div class="map-grid">
+        ${shopItems.map(it => {
+          const useStone = it.rarity === 'hiem';
+          const price = useStone ? Math.max(5, Math.round(it.buy_price / 15)) : it.buy_price;
+          return `<div class="map-card">
+            <div style="display:flex;gap:8px;align-items:center;">
+              <canvas id="sh-c-${it.id}" width="48" height="48" style="width:40px;height:40px;background:#120906;border-radius:6px"></canvas>
+              <div>
+                <div style="font-size:13px;font-weight:700;color:#ffe08a">${it.name}</div>
+                <div style="font-size:11px;color:#cbb28c">${it.description}</div>
+              </div>
+            </div>
+            <button class="act-small" onclick="buyShopItem('${it.id}', ${price}, ${useStone})">Mua (${price} ${useStone ? 'Linh Thạch' : 'Ngân Lượng'})</button>
+          </div>`;
+        }).join('')}
+      </div>
+    `;
+    shopItems.forEach(it => {
+      const c = document.getElementById(`sh-c-${it.id}`);
+      if (c) drawItemIconToCanvas(c, it.icon);
+    });
+  } else if (type === 'map') {
+    title.textContent = '🗺️ Truyền Tống Trận — Cửu Đại Bí Cảnh';
+    body.innerHTML = `
+      <div class="map-grid">
+        ${REGIONS.map(r => `
+          <div class="map-card ${r.region_id === world.regionId ? 'current' : ''}">
+            <div>
+              <div style="font-size:14px;font-weight:800;color:#ffe08a">Vùng ${r.region_id}: ${r.name}</div>
+              <div style="font-size:11px;color:#67e8f9">Cảnh giới đề xuất: ${r.recommended_realm} (Lv.${r.min_level}-${r.max_level})</div>
+              <div style="font-size:11px;color:#cbb28c;margin-top:4px">${r.description}</div>
+            </div>
+            <button class="act-small" onclick="loadRegion(${r.region_id}); closeModal();">
+              ${r.region_id === world.regionId ? 'Đang Ở Khu Vực Này' : 'Truyền Tống Tới'}
+            </button>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+}
+
+function inspectBagItem(uid) {
+  const entry = player.bag.find(b => b.uid === uid);
+  if (!entry) return;
+  const def = getItemDef(entry.id);
+  const box = document.getElementById('bag-detail');
+  if (!def || !box) return;
+  let statsHtml = '';
+  if (def.type === 'equipment') {
+    statsHtml = `<div>Công Kích: +${def.bonus_attack} | Phòng Thủ: +${def.bonus_defense} | HP: +${def.bonus_hp} | MP: +${def.bonus_mp}</div>`;
+  }
+  box.innerHTML = `
+    <div style="font-weight:800;color:#ffd97d;font-size:14px;">${def.name} <span style="font-size:11px;color:#67e8f9">[${def.rarity_name} - Bậc ${def.tier}]</span></div>
+    <div style="color:#d6be96;margin:4px 0;">${def.description}</div>
+    ${statsHtml}
+    <div class="btn-row">
+      ${def.type === 'equipment' ? `<button class="act-small" onclick="equipItem('${uid}')">Trang Bị</button>` : ''}
+      ${def.type === 'consumable' ? `<button class="act-small" onclick="useConsumable('${uid}'); openModal('bag');">Sử Dụng</button>` : ''}
+      <button class="act-small danger" onclick="sellBagItem('${uid}')">Bán (+${def.sell_price} NL)</button>
+    </div>
+  `;
+}
+
+function sellBagItem(uid) {
+  const idx = player.bag.findIndex(b => b.uid === uid);
+  if (idx === -1) return;
+  const entry = player.bag[idx];
+  const def = getItemDef(entry.id);
+  player.nganLuong += (def ? def.sell_price : 5);
+  entry.qty--;
+  if (entry.qty <= 0) player.bag.splice(idx, 1);
+  renderQuickBar();
+  openModal('bag');
+}
+
+function buyShopItem(itemId, price, useStone) {
+  if (useStone) {
+    if (player.linhThach < price) return addToast('Không đủ Linh Thạch!');
+    player.linhThach -= price;
+  } else {
+    if (player.nganLuong < price) return addToast('Không đủ Ngân Lượng!');
+    player.nganLuong -= price;
+  }
+  addItemToBag(itemId, 1);
+  const def = getItemDef(itemId);
+  addToast(`Đã mua ${def.name}!`);
+  openModal('shop');
+}
+
+function closeModal() {
+  document.getElementById('modal-backdrop').style.display = 'none';
+}
+
+// Main Game Loop
+let lastGameTime = 0;
+function gameLoop(ts) {
+  const dt = Math.min(0.05, (ts - lastGameTime) / 1000 || 0.016);
+  lastGameTime = ts;
+
+  updateWorld(dt);
+  renderWorld();
+  updateHUD();
+  requestAnimationFrame(gameLoop);
+}
+
+function updateWorld(dt) {
+  if (!player) return;
+
+  player.atkCooldown = Math.max(0, player.atkCooldown - dt);
+  player.sk1Cooldown = Math.max(0, player.sk1Cooldown - dt);
+  player.sk2Cooldown = Math.max(0, player.sk2Cooldown - dt);
+
+  // Movement input
+  let mx = 0, my = 0;
+  if (keys['KeyW'] || keys['ArrowUp']) my -= 1;
+  if (keys['KeyS'] || keys['ArrowDown']) my += 1;
+  if (keys['KeyA'] || keys['ArrowLeft']) mx -= 1;
+  if (keys['KeyD'] || keys['ArrowRight']) mx += 1;
+  if (joyVec.active) { mx = joyVec.x; my = joyVec.y; }
+
+  // Auto-farm AI
+  if (world.autoFarm && mx === 0 && my === 0) {
+    const target = findNearestMonster(1600);
+    if (target) {
+      const dx = target.x - player.x;
+      const dy = target.y - player.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist > 85) {
+        mx = dx / dist;
+        my = dy / dist;
+      } else {
+        if (player.sk2Cooldown <= 0 && player.mp >= player.maxMp * 0.3) castSkill(2);
+        else if (player.sk1Cooldown <= 0 && player.mp >= player.maxMp * 0.2) castSkill(1);
+        else triggerAttack();
+      }
+    }
+    if (player.hp < player.maxHp * 0.45) {
+      const hpPot = player.bag.find(b => getItemDef(b.id)?.effect_type === 'heal_hp');
+      if (hpPot) useConsumable(hpPot.uid);
+    }
+  }
+
+  const len = Math.hypot(mx, my);
+  if (len > 0.05) {
+    player.meditating = false;
+    mx /= Math.max(1, len);
+    my /= Math.max(1, len);
+    const speed = player.flyingSword ? 340 : 210;
+    player.x = Math.max(64, Math.min(world.width - 64, player.x + mx * speed * dt));
+    player.y = Math.max(80, Math.min(world.height - 64, player.y + my * speed * dt));
+
+    if (Math.abs(mx) > Math.abs(my)) player.dir = mx < 0 ? 'left' : 'right';
+    else player.dir = my < 0 ? 'up' : 'down';
+
+    if (player.atkCooldown <= 0.12) {
+      player.anim = player.flyingSword ? 'flying_sword' : 'walk_' + player.dir;
+    }
+  } else if (player.atkCooldown <= 0) {
+    if (player.meditating) {
+      player.anim = 'meditation';
+      player.hp = Math.min(player.maxHp, player.hp + player.maxHp * 0.08 * dt);
+      player.mp = Math.min(player.maxMp, player.mp + player.maxMp * 0.12 * dt);
+    } else if (player.flyingSword) {
+      player.anim = 'flying_sword';
+    } else {
+      player.anim = 'idle';
+    }
+  }
+
+  // Player animation frames
+  const realmTier = Math.min(9, Math.ceil(player.level / 9));
+  const sheetId = getCharSheetId(player.gender, realmTier);
+  const pMeta = MANIFEST.characters[sheetId];
+  const pAnim = pMeta.anims[player.anim] || pMeta.anims.idle;
+  player.frameTimer += dt;
+  if (player.frameTimer >= 0.1) {
+    player.frameTimer = 0;
+    player.frame = (player.frame + 1) % pAnim.frames;
+  }
+
+  // Update NPCs
+  world.npcs.forEach(n => {
+    n.timer += dt;
+    if (n.timer >= 0.22) {
+      n.timer = 0;
+      n.frame = (n.frame + 1) % 4;
+    }
+  });
+
+  // Update Monsters
+  world.monsters.forEach(m => {
+    const mMeta = MANIFEST.monsters[m.tpl.id];
+    if (m.hp <= 0) {
+      m.deadTimer -= dt;
+      if (mMeta && mMeta.anims.death && m.frame < mMeta.anims.death.frames - 1) {
+        m.frameTimer += dt;
+        if (m.frameTimer >= 0.15) { m.frameTimer = 0; m.frame++; }
+      }
+      if (m.deadTimer <= 0) {
+        m.hp = m.maxHp;
+        m.x = m.spawnX;
+        m.y = m.spawnY;
+        m.state = 'idle';
+        m.frame = 0;
+      }
+      return;
+    }
+
+    m.atkCd = Math.max(0, m.atkCd - dt);
+    const dx = player.x - m.x;
+    const dy = player.y - m.y;
+    const dist = Math.hypot(dx, dy);
+    const aggroRange = m.tpl.is_boss ? 340 : (m.tpl.aggressive ? 240 : 140);
+    const atkRange = m.tpl.is_boss ? 95 : 58;
+
+    if (dist < aggroRange) {
+      m.facing = dx < 0 ? 'left' : 'right';
+      if (dist > atkRange) {
+        m.state = 'walk';
+        const spd = m.tpl.is_boss ? 95 : 115;
+        m.x += (dx / dist) * spd * dt;
+        m.y += (dy / dist) * spd * dt;
+      } else {
+        m.state = 'attack';
+        if (m.atkCd <= 0) {
+          m.atkCd = m.tpl.is_boss ? 1.3 : 1.6;
+          const dmg = Math.max(1, Math.round(m.tpl.attack - player.defense * 0.5));
+          player.hp = Math.max(0, player.hp - dmg);
+          player.meditating = false;
+          spawnFloatText(player.x, player.y - 45, `-${dmg}`, '#f87171');
+          if (player.hp <= 0) {
+            player.hp = player.maxHp;
+            player.mp = player.maxMp;
+            player.x = 1376;
+            player.y = 1340;
+            addToast('Đạo hữu trọng thương, đã được truyền tống về điểm hồi phục!');
+          }
+        }
+      }
+    } else {
+      m.state = 'idle';
+    }
+
+    const animObj = (mMeta && mMeta.anims[m.state]) || (mMeta && mMeta.anims.idle) || { frames: 4 };
+    m.frameTimer += dt;
+    if (m.frameTimer >= 0.14) {
+      m.frameTimer = 0;
+      m.frame = (m.frame + 1) % animObj.frames;
+    }
+  });
+
+  // Update Projectiles
+  for (let i = world.projectiles.length - 1; i >= 0; i--) {
+    const p = world.projectiles[i];
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    p.life -= dt;
+    let hit = false;
+    for (const m of world.monsters) {
+      if (m.hp > 0 && Math.hypot(m.x - p.x, m.y - p.y) < (m.tpl.is_boss ? 72 : 42)) {
+        damageMonster(m, p.dmg, '#67e8f9');
+        hit = true;
+        break;
+      }
+    }
+    if (hit || p.life <= 0) world.projectiles.splice(i, 1);
+  }
+
+  // Update Effects
+  for (let i = world.effects.length - 1; i >= 0; i--) {
+    const ef = world.effects[i];
+    ef.timer += dt;
+    if (ef.timer >= 0.06) {
+      ef.timer = 0;
+      ef.frame++;
+      if (ef.frame >= ef.maxFrames) world.effects.splice(i, 1);
+    }
+  }
+
+  // Update Floating Texts
+  for (let i = world.floats.length - 1; i >= 0; i--) {
+    const f = world.floats[i];
+    f.y -= 36 * dt;
+    f.life -= dt;
+    if (f.life <= 0) world.floats.splice(i, 1);
+  }
+}
+
+function renderWorld() {
+  const canvas = document.getElementById('game-canvas');
+  if (canvas.width !== window.innerWidth || canvas.height !== window.innerHeight) {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  const ctx = canvas.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+
+  // Camera follow
+  world.camX = Math.max(0, Math.min(world.width - canvas.width, player.x - canvas.width * 0.5));
+  world.camY = Math.max(0, Math.min(world.height - canvas.height, player.y - canvas.height * 0.5));
+
+  ctx.save();
+  ctx.translate(-Math.round(world.camX), -Math.round(world.camY));
+
+  // Draw Map Background
+  const mapKey = Object.keys(MAPS_META).find(k => MAPS_META[k].region_id === world.regionId);
+  const mapImg = mapKey ? IMG_CACHE[`assets/maps/${MAPS_META[mapKey].file}`] : null;
+  if (mapImg) {
+    ctx.drawImage(mapImg, 0, 0, world.width, world.height);
+  } else {
+    // Region 1 Thanh Ngưu Thôn procedural jade-grass & stone-path ground
+    ctx.fillStyle = '#254229';
+    ctx.fillRect(0, 0, world.width, world.height);
+    ctx.fillStyle = '#315434';
+    for (let gx = 0; gx < world.width; gx += 64) {
+      for (let gy = 0; gy < world.height; gy += 64) {
+        if (((gx + gy) / 64) % 2 === 0) ctx.fillRect(gx, gy, 64, 64);
+      }
+    }
+    // Stone village plaza & paths
+    ctx.fillStyle = '#6b5e4c';
+    ctx.fillRect(1050, 1160, 660, 280);
+    ctx.fillRect(1310, 240, 132, 940);
+    ctx.fillRect(620, 940, 1500, 80);
+    ctx.fillRect(680, 520, 1400, 80);
+    ctx.strokeStyle = '#d4a44c';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(1050, 1160, 660, 280);
+  }
+
+  // Collect all Y-sorted entities (NPCs, Monsters, Player)
+  const renderList = [];
+  world.npcs.forEach(n => renderList.push({ type: 'npc', y: n.y, obj: n }));
+  world.monsters.forEach(m => renderList.push({ type: 'monster', y: m.y, obj: m }));
+  renderList.push({ type: 'player', y: player.y, obj: player });
+  renderList.sort((a, b) => a.y - b.y);
+
+  renderList.forEach(item => {
+    if (item.type === 'npc') drawNPC(ctx, item.obj);
+    else if (item.type === 'monster') drawMonster(ctx, item.obj);
+    else if (item.type === 'player') drawPlayer(ctx, item.obj);
+  });
+
+  // Draw Projectiles & Effects
+  world.projectiles.forEach(p => {
+    const meta = MANIFEST.effects[p.fxId];
+    const img = IMG_CACHE[`assets/effects/${p.fxId}/${p.fxId}_spritesheet.png`];
+    if (meta && img) {
+      const f = Math.floor(performance.now() / 60) % meta.frames;
+      ctx.drawImage(img, f * meta.cell_w, 0, meta.cell_w, meta.cell_h, p.x - 48, p.y - 48, 96, 96);
+    }
+  });
+
+  world.effects.forEach(ef => {
+    const meta = MANIFEST.effects[ef.fxId];
+    const img = IMG_CACHE[`assets/effects/${ef.fxId}/${ef.fxId}_spritesheet.png`];
+    if (meta && img) {
+      const dw = meta.cell_w * ef.scale;
+      const dh = meta.cell_h * ef.scale;
+      ctx.drawImage(img, ef.frame * meta.cell_w, 0, meta.cell_w, meta.cell_h, ef.x - dw * 0.5, ef.y - dh * 0.5, dw, dh);
+    }
+  });
+
+  // Floating damage & loot texts
+  ctx.font = 'bold 14px sans-serif';
+  ctx.textAlign = 'center';
+  world.floats.forEach(f => {
+    ctx.fillStyle = '#000';
+    ctx.fillText(f.text, f.x + 1, f.y + 1);
+    ctx.fillStyle = f.color;
+    ctx.fillText(f.text, f.x, f.y);
+  });
+
+  ctx.restore();
+  renderMinimap();
+}
+
+function drawNPC(ctx, n) {
+  const meta = MANIFEST.npcs[n.id];
+  const img = IMG_CACHE[`assets/npcs/${n.id}/${n.id}_spritesheet.png`];
+  if (meta && img) {
+    const scale = 1.45;
+    const dw = meta.cell_w * scale;
+    const dh = meta.cell_h * scale;
+    ctx.drawImage(img, (n.frame % 4) * meta.cell_w, 0, meta.cell_w, meta.cell_h, n.x - dw * 0.5, n.y - dh + 8, dw, dh);
+  }
+  ctx.font = 'bold 12px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#5eead4';
+  ctx.fillText(n.name, n.x, n.y - 82);
+}
+
+function drawMonster(ctx, m) {
+  const meta = MANIFEST.monsters[m.tpl.id];
+  const img = IMG_CACHE[`assets/monsters/${m.tpl.id}/${m.tpl.id}_spritesheet.png`];
+  if (!meta || !img) return;
+
+  const animObj = meta.anims[m.state] || meta.anims.idle;
+  const scale = m.tpl.is_boss ? 1.15 : 1.35;
+  const dw = meta.cell_w * scale;
+  const dh = meta.cell_h * scale;
+
+  ctx.save();
+  ctx.translate(m.x, m.y);
+  const needFlip = (meta.facing === 'left' && m.facing === 'right') || (meta.facing === 'right' && m.facing === 'left');
+  if (needFlip) ctx.scale(-1, 1);
+  ctx.drawImage(img, m.frame * meta.cell_w, animObj.row * meta.cell_h, meta.cell_w, meta.cell_h, -dw * 0.5, -dh + 10, dw, dh);
+  ctx.restore();
+
+  if (m.hp > 0) {
+    const barW = m.tpl.is_boss ? 110 : 54;
+    const topY = m.y - dh + 2;
+    ctx.fillStyle = 'rgba(0,0,0,0.75)';
+    ctx.fillRect(m.x - barW * 0.5, topY, barW, 6);
+    ctx.fillStyle = m.tpl.is_boss ? '#f59e0b' : '#ef4444';
+    ctx.fillRect(m.x - barW * 0.5, topY, barW * (m.hp / m.maxHp), 6);
+
+    ctx.font = m.tpl.is_boss ? 'bold 13px sans-serif' : '11px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = m.tpl.is_boss ? '#fde047' : '#fca5a5';
+    ctx.fillText(`${m.tpl.name} (Lv.${m.tpl.level})`, m.x, topY - 4);
+  }
+}
+
+function drawPlayer(ctx, p) {
+  const realmTier = Math.min(9, Math.ceil(p.level / 9));
+  const sheetId = getCharSheetId(p.gender, realmTier);
+  const meta = MANIFEST.characters[sheetId];
+  const img = IMG_CACHE[`assets/characters/${sheetId}/${sheetId}_spritesheet.png`];
+  const animObj = meta.anims[p.anim] || meta.anims.idle;
+
+  // Ground shadow
+  ctx.fillStyle = 'rgba(0,0,0,0.42)';
+  ctx.beginPath();
+  ctx.ellipse(p.x, p.y + 4, 22, 8, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  if (img) {
+    const scale = 1.35;
+    const dw = meta.cell_w * scale;
+    const dh = meta.cell_h * scale;
+    const floatOffset = p.flyingSword ? -16 + Math.sin(performance.now() * 0.008) * 5 : 0;
+    ctx.drawImage(img, p.frame * meta.cell_w, animObj.row * meta.cell_h, meta.cell_w, meta.cell_h, p.x - dw * 0.5, p.y - dh + 12 + floatOffset, dw, dh);
+  }
+
+  ctx.font = 'bold 12px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#ffe396';
+  ctx.fillText(p.name, p.x, p.y - 98);
+}
+
+function renderMinimap() {
+  const mc = document.getElementById('minimap-canvas');
+  const ctx = mc.getContext('2d');
+  ctx.fillStyle = '#160e0a';
+  ctx.fillRect(0, 0, mc.width, mc.height);
+  const sx = mc.width / world.width;
+  const sy = mc.height / world.height;
+
+  world.npcs.forEach(n => {
+    ctx.fillStyle = '#5eead4';
+    ctx.fillRect(n.x * sx - 2, n.y * sy - 2, 4, 4);
+  });
+  world.monsters.forEach(m => {
+    if (m.hp <= 0) return;
+    ctx.fillStyle = m.tpl.is_boss ? '#fbbf24' : '#ef4444';
+    const sz = m.tpl.is_boss ? 5 : 3;
+    ctx.fillRect(m.x * sx - sz * 0.5, m.y * sy - sz * 0.5, sz, sz);
+  });
+  ctx.fillStyle = '#4ade80';
+  ctx.beginPath();
+  ctx.arc(player.x * sx, player.y * sy, 3.5, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function updateHUD() {
+  if (!player) return;
+  const lv = LEVELS[player.level - 1] || LEVELS[LEVELS.length - 1];
+  document.getElementById('hud-name').textContent = player.name;
+  document.getElementById('hud-realm').textContent = lv.full_name;
+  document.getElementById('hud-hp-bar').style.width = `${(player.hp / player.maxHp) * 100}%`;
+  document.getElementById('hud-hp-txt').textContent = `${Math.round(player.hp)} / ${player.maxHp}`;
+  document.getElementById('hud-mp-bar').style.width = `${(player.mp / player.maxMp) * 100}%`;
+  document.getElementById('hud-mp-txt').textContent = `${Math.round(player.mp)} / ${player.maxMp}`;
+  document.getElementById('hud-exp-bar').style.width = `${Math.min(100, (player.exp / lv.exp_to_next) * 100)}%`;
+  document.getElementById('hud-exp-txt').textContent = `${player.exp} / ${lv.exp_to_next}`;
+  document.getElementById('hud-nl').textContent = `🪙 ${player.nganLuong} Ngân Lượng`;
+  document.getElementById('hud-lt').textContent = `💎 ${player.linhThach} Linh Thạch`;
+
+  // Portrait
+  const pc = document.getElementById('portrait-canvas');
+  const pctx = pc.getContext('2d');
+  pctx.clearRect(0, 0, 64, 64);
+  const realmTier = Math.min(9, Math.ceil(player.level / 9));
+  const sheetId = getCharSheetId(player.gender, realmTier);
+  const img = IMG_CACHE[`assets/characters/${sheetId}/${sheetId}_spritesheet.png`];
+  if (img) {
+    pctx.imageSmoothingEnabled = false;
+    pctx.drawImage(img, 18, 12, 60, 60, 0, 0, 64, 64);
+  }
+}
+
+// Keyboard & Joystick controls
+window.addEventListener('keydown', e => {
+  keys[e.code] = true;
+  if (e.code === 'Space' || e.code === 'KeyJ') triggerAttack();
+  if (e.code === 'KeyK') castSkill(1);
+  if (e.code === 'KeyL') castSkill(2);
+  if (e.code === 'KeyM') toggleMeditation();
+  if (e.code === 'KeyF') toggleFlyingSword();
+});
+window.addEventListener('keyup', e => { keys[e.code] = false; });
+
+const jZone = document.getElementById('joystick-zone');
+const jKnob = document.getElementById('joystick-knob');
+jZone.addEventListener('pointerdown', e => { joyVec.active = true; handleJoyMove(e); });
+window.addEventListener('pointermove', e => { if (joyVec.active) handleJoyMove(e); });
+window.addEventListener('pointerup', () => {
+  joyVec.active = false; joyVec.x = 0; joyVec.y = 0;
+  jKnob.style.left = '39px'; jKnob.style.top = '39px';
+});
+function handleJoyMove(e) {
+  const rect = jZone.getBoundingClientRect();
+  const cx = rect.left + rect.width * 0.5;
+  const cy = rect.top + rect.height * 0.5;
+  let dx = e.clientX - cx;
+  let dy = e.clientY - cy;
+  const maxR = 42;
+  const d = Math.hypot(dx, dy);
+  if (d > maxR) { dx = (dx / d) * maxR; dy = (dy / d) * maxR; }
+  jKnob.style.left = (39 + dx) + 'px';
+  jKnob.style.top = (39 + dy) + 'px';
+  joyVec.x = dx / maxR;
+  joyVec.y = dy / maxR;
+}
+
+// Click NPC interaction on canvas
+document.getElementById('game-canvas').addEventListener('pointerdown', e => {
+  if (!player) return;
+  const wx = e.clientX + world.camX;
+  const wy = e.clientY + world.camY;
+  for (const n of world.npcs) {
+    if (Math.hypot(wx - n.x, wy - n.y + 40) < 65) {
+      if (n.role === 'shop') openModal('shop');
+      else if (n.role === 'portal') openModal('map');
+      else addToast(`${n.name}: "Đạo hữu cố gắng tu luyện, đột phá cảnh giới nhé!"`);
+      return;
+    }
+  }
+});
+
+preloadCoreAssets();
+</script>
+</body>
+</html>

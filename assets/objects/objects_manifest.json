@@ -1,0 +1,493 @@
+{
+ "z2_swamp": [
+  {
+   "file": "z2_swamp_obj01.png",
+   "w": 65,
+   "h": 67
+  },
+  {
+   "file": "z2_swamp_obj02.png",
+   "w": 65,
+   "h": 90
+  },
+  {
+   "file": "z2_swamp_obj03.png",
+   "w": 105,
+   "h": 152
+  },
+  {
+   "file": "z2_swamp_obj04.png",
+   "w": 46,
+   "h": 62
+  },
+  {
+   "file": "z2_swamp_obj05.png",
+   "w": 60,
+   "h": 67
+  },
+  {
+   "file": "z2_swamp_obj06.png",
+   "w": 61,
+   "h": 67
+  },
+  {
+   "file": "z2_swamp_obj07.png",
+   "w": 75,
+   "h": 90
+  },
+  {
+   "file": "z2_swamp_obj08.png",
+   "w": 61,
+   "h": 66
+  },
+  {
+   "file": "z2_swamp_obj09.png",
+   "w": 61,
+   "h": 90
+  },
+  {
+   "file": "z2_swamp_obj10.png",
+   "w": 63,
+   "h": 66
+  },
+  {
+   "file": "z2_swamp_obj11.png",
+   "w": 63,
+   "h": 90
+  },
+  {
+   "file": "z2_swamp_obj12.png",
+   "w": 64,
+   "h": 90
+  }
+ ],
+ "z3_desert": [
+  {
+   "file": "z3_desert_obj01.png",
+   "w": 66,
+   "h": 160
+  },
+  {
+   "file": "z3_desert_obj02.png",
+   "w": 64,
+   "h": 160
+  },
+  {
+   "file": "z3_desert_obj03.png",
+   "w": 125,
+   "h": 160
+  },
+  {
+   "file": "z3_desert_obj04.png",
+   "w": 60,
+   "h": 96
+  },
+  {
+   "file": "z3_desert_obj05.png",
+   "w": 60,
+   "h": 62
+  },
+  {
+   "file": "z3_desert_obj06.png",
+   "w": 61,
+   "h": 96
+  },
+  {
+   "file": "z3_desert_obj07.png",
+   "w": 61,
+   "h": 62
+  },
+  {
+   "file": "z3_desert_obj08.png",
+   "w": 63,
+   "h": 96
+  },
+  {
+   "file": "z3_desert_obj09.png",
+   "w": 127,
+   "h": 91
+  },
+  {
+   "file": "z3_desert_obj10.png",
+   "w": 61,
+   "h": 67
+  },
+  {
+   "file": "z3_desert_obj11.png",
+   "w": 61,
+   "h": 91
+  }
+ ],
+ "z4_cave": [
+  {
+   "file": "z4_cave_obj01.png",
+   "w": 132,
+   "h": 158
+  },
+  {
+   "file": "z4_cave_obj02.png",
+   "w": 61,
+   "h": 90
+  },
+  {
+   "file": "z4_cave_obj03.png",
+   "w": 123,
+   "h": 90
+  },
+  {
+   "file": "z4_cave_obj04.png",
+   "w": 61,
+   "h": 90
+  },
+  {
+   "file": "z4_cave_obj05.png",
+   "w": 63,
+   "h": 90
+  },
+  {
+   "file": "z4_cave_obj06.png",
+   "w": 63,
+   "h": 90
+  },
+  {
+   "file": "z4_cave_obj07.png",
+   "w": 61,
+   "h": 90
+  },
+  {
+   "file": "z4_cave_obj08.png",
+   "w": 59,
+   "h": 90
+  }
+ ],
+ "z5_snow": [
+  {
+   "file": "z5_snow_obj01.png",
+   "w": 66,
+   "h": 160
+  },
+  {
+   "file": "z5_snow_obj02.png",
+   "w": 61,
+   "h": 68
+  },
+  {
+   "file": "z5_snow_obj03.png",
+   "w": 67,
+   "h": 103
+  },
+  {
+   "file": "z5_snow_obj04.png",
+   "w": 60,
+   "h": 84
+  },
+  {
+   "file": "z5_snow_obj05.png",
+   "w": 62,
+   "h": 70
+  },
+  {
+   "file": "z5_snow_obj06.png",
+   "w": 62,
+   "h": 89
+  },
+  {
+   "file": "z5_snow_obj07.png",
+   "w": 63,
+   "h": 65
+  },
+  {
+   "file": "z5_snow_obj08.png",
+   "w": 54,
+   "h": 54
+  },
+  {
+   "file": "z5_snow_obj09.png",
+   "w": 41,
+   "h": 56
+  },
+  {
+   "file": "z5_snow_obj10.png",
+   "w": 44,
+   "h": 56
+  },
+  {
+   "file": "z5_snow_obj11.png",
+   "w": 47,
+   "h": 38
+  },
+  {
+   "file": "z5_snow_obj12.png",
+   "w": 61,
+   "h": 83
+  },
+  {
+   "file": "z5_snow_obj13.png",
+   "w": 42,
+   "h": 78
+  },
+  {
+   "file": "z5_snow_obj14.png",
+   "w": 38,
+   "h": 75
+  },
+  {
+   "file": "z5_snow_obj15.png",
+   "w": 56,
+   "h": 62
+  },
+  {
+   "file": "z5_snow_obj16.png",
+   "w": 55,
+   "h": 60
+  },
+  {
+   "file": "z5_snow_obj17.png",
+   "w": 61,
+   "h": 70
+  },
+  {
+   "file": "z5_snow_obj18.png",
+   "w": 61,
+   "h": 89
+  }
+ ],
+ "z6_volcano": [
+  {
+   "file": "z6_volcano_obj01.png",
+   "w": 65,
+   "h": 66
+  },
+  {
+   "file": "z6_volcano_obj02.png",
+   "w": 64,
+   "h": 67
+  },
+  {
+   "file": "z6_volcano_obj03.png",
+   "w": 128,
+   "h": 90
+  },
+  {
+   "file": "z6_volcano_obj04.png",
+   "w": 61,
+   "h": 66
+  },
+  {
+   "file": "z6_volcano_obj05.png",
+   "w": 60,
+   "h": 66
+  },
+  {
+   "file": "z6_volcano_obj06.png",
+   "w": 60,
+   "h": 90
+  },
+  {
+   "file": "z6_volcano_obj07.png",
+   "w": 61,
+   "h": 66
+  },
+  {
+   "file": "z6_volcano_obj08.png",
+   "w": 61,
+   "h": 90
+  },
+  {
+   "file": "z6_volcano_obj09.png",
+   "w": 63,
+   "h": 66
+  },
+  {
+   "file": "z6_volcano_obj10.png",
+   "w": 63,
+   "h": 90
+  },
+  {
+   "file": "z6_volcano_obj11.png",
+   "w": 64,
+   "h": 66
+  },
+  {
+   "file": "z6_volcano_obj12.png",
+   "w": 64,
+   "h": 90
+  },
+  {
+   "file": "z6_volcano_obj13.png",
+   "w": 61,
+   "h": 66
+  },
+  {
+   "file": "z6_volcano_obj14.png",
+   "w": 61,
+   "h": 90
+  },
+  {
+   "file": "z6_volcano_obj15.png",
+   "w": 59,
+   "h": 66
+  },
+  {
+   "file": "z6_volcano_obj16.png",
+   "w": 59,
+   "h": 90
+  }
+ ],
+ "z7_sky": [
+  {
+   "file": "z7_sky_obj01.png",
+   "w": 65,
+   "h": 74
+  },
+  {
+   "file": "z7_sky_obj02.png",
+   "w": 64,
+   "h": 74
+  },
+  {
+   "file": "z7_sky_obj03.png",
+   "w": 62,
+   "h": 74
+  },
+  {
+   "file": "z7_sky_obj04.png",
+   "w": 62,
+   "h": 74
+  },
+  {
+   "file": "z7_sky_obj05.png",
+   "w": 59,
+   "h": 74
+  },
+  {
+   "file": "z7_sky_obj06.png",
+   "w": 61,
+   "h": 74
+  },
+  {
+   "file": "z7_sky_obj07.png",
+   "w": 63,
+   "h": 74
+  },
+  {
+   "file": "z7_sky_obj08.png",
+   "w": 64,
+   "h": 74
+  },
+  {
+   "file": "z7_sky_obj09.png",
+   "w": 61,
+   "h": 74
+  },
+  {
+   "file": "z7_sky_obj10.png",
+   "w": 59,
+   "h": 74
+  }
+ ],
+ "z8_demon": [
+  {
+   "file": "z8_demon_obj01.png",
+   "w": 67,
+   "h": 142
+  },
+  {
+   "file": "z8_demon_obj02.png",
+   "w": 66,
+   "h": 83
+  },
+  {
+   "file": "z8_demon_obj03.png",
+   "w": 64,
+   "h": 88
+  },
+  {
+   "file": "z8_demon_obj04.png",
+   "w": 62,
+   "h": 83
+  },
+  {
+   "file": "z8_demon_obj05.png",
+   "w": 61,
+   "h": 83
+  },
+  {
+   "file": "z8_demon_obj06.png",
+   "w": 63,
+   "h": 94
+  },
+  {
+   "file": "z8_demon_obj07.png",
+   "w": 64,
+   "h": 83
+  },
+  {
+   "file": "z8_demon_obj08.png",
+   "w": 65,
+   "h": 83
+  },
+  {
+   "file": "z8_demon_obj09.png",
+   "w": 63,
+   "h": 83
+  },
+  {
+   "file": "z8_demon_obj10.png",
+   "w": 62,
+   "h": 83
+  }
+ ],
+ "z9_thunder": [
+  {
+   "file": "z9_thunder_obj01.png",
+   "w": 67,
+   "h": 142
+  },
+  {
+   "file": "z9_thunder_obj02.png",
+   "w": 66,
+   "h": 142
+  },
+  {
+   "file": "z9_thunder_obj03.png",
+   "w": 64,
+   "h": 142
+  },
+  {
+   "file": "z9_thunder_obj04.png",
+   "w": 62,
+   "h": 142
+  },
+  {
+   "file": "z9_thunder_obj05.png",
+   "w": 61,
+   "h": 74
+  },
+  {
+   "file": "z9_thunder_obj06.png",
+   "w": 63,
+   "h": 74
+  },
+  {
+   "file": "z9_thunder_obj07.png",
+   "w": 64,
+   "h": 74
+  },
+  {
+   "file": "z9_thunder_obj08.png",
+   "w": 65,
+   "h": 74
+  },
+  {
+   "file": "z9_thunder_obj09.png",
+   "w": 63,
+   "h": 74
+  },
+  {
+   "file": "z9_thunder_obj10.png",
+   "w": 62,
+   "h": 74
+  }
+ ]
+}

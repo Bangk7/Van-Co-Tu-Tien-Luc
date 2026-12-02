@@ -1,0 +1,167 @@
+{
+ "note": "Toa do la xap xi (pixel), can chinh lai khi lam va cham. Chua danh dau 4 bai san quai va vung chan.",
+ "cell": 64,
+ "grid": [
+  43,
+  24
+ ],
+ "size": [
+  2752,
+  1536
+ ],
+ "maps": {
+  "z2_swamp": {
+   "file": "map_z2_swamp.png",
+   "region_id": 2,
+   "name": "Đầm Lầy Độc Chướng",
+   "boss_id": "boss_thiem_thu_vuong",
+   "spawn_approx": [
+    1376,
+    1400
+   ],
+   "boss_arena_approx": {
+    "center": [
+     1376,
+     290
+    ],
+    "rx": 350,
+    "ry": 270
+   },
+   "known_issues": ""
+  },
+  "z3_desert": {
+   "file": "map_z3_desert.png",
+   "region_id": 3,
+   "name": "Sa Mạc Hoàng Sa",
+   "boss_id": "boss_sa_long_vuong",
+   "spawn_approx": [
+    1376,
+    1400
+   ],
+   "boss_arena_approx": {
+    "center": [
+     1376,
+     290
+    ],
+    "rx": 350,
+    "ry": 270
+   },
+   "known_issues": ""
+  },
+  "z4_cave": {
+   "file": "map_z4_cave.png",
+   "region_id": 4,
+   "name": "Hang Động U Minh",
+   "boss_id": "boss_huyet_doi_vuong",
+   "spawn_approx": [
+    1376,
+    1400
+   ],
+   "boss_arena_approx": {
+    "center": [
+     1376,
+     290
+    ],
+    "rx": 350,
+    "ry": 270
+   },
+   "known_issues": ""
+  },
+  "z5_snow": {
+   "file": "map_z5_snow.png",
+   "region_id": 5,
+   "name": "Tuyết Sơn Hàn Phong",
+   "boss_id": "boss_han_bang_long",
+   "spawn_approx": [
+    1376,
+    1400
+   ],
+   "boss_arena_approx": {
+    "center": [
+     1376,
+     290
+    ],
+    "rx": 350,
+    "ry": 270
+   },
+   "known_issues": ""
+  },
+  "z6_volcano": {
+   "file": "map_z6_volcano.png",
+   "region_id": 6,
+   "name": "Hỏa Diệm Sơn",
+   "boss_id": "boss_hoa_lan_thu",
+   "spawn_approx": [
+    1376,
+    1400
+   ],
+   "boss_arena_approx": {
+    "center": [
+     1376,
+     290
+    ],
+    "rx": 350,
+    "ry": 270
+   },
+   "known_issues": ""
+  },
+  "z7_sky": {
+   "file": "map_z7_sky.png",
+   "region_id": 7,
+   "name": "Vân Hải Tiên Đảo",
+   "boss_id": "boss_thien_bang",
+   "spawn_approx": [
+    1376,
+    1400
+   ],
+   "boss_arena_approx": {
+    "center": [
+     1376,
+     290
+    ],
+    "rx": 350,
+    "ry": 270
+   },
+   "known_issues": ""
+  },
+  "z8_demon": {
+   "file": "map_z8_demon.png",
+   "region_id": 8,
+   "name": "Ma Vực",
+   "boss_id": "boss_ma_ton",
+   "spawn_approx": [
+    1376,
+    1400
+   ],
+   "boss_arena_approx": {
+    "center": [
+     1376,
+     290
+    ],
+    "rx": 350,
+    "ry": 270
+   },
+   "known_issues": ""
+  },
+  "z9_thunder": {
+   "file": "map_z9_thunder.png",
+   "region_id": 9,
+   "name": "Lôi Kiếp Cốc",
+   "boss_id": "boss_loi_kiep_long",
+   "spawn_approx": [
+    1376,
+    1400
+   ],
+   "boss_arena_approx": {
+    "center": [
+     1376,
+     290
+    ],
+    "rx": 350,
+    "ry": 270
+   },
+   "known_issues": "",
+   "note": "Co quai/hieu ung ve san tren 2 bai san (trai, phai), can luu y khi dat quai that"
+  }
+ }
+}

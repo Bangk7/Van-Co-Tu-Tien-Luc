@@ -1,0 +1,624 @@
+{
+  "win_pack1": [
+    {
+      "id": "win_pack1_00",
+      "file": "assets/ui/win_pack1/win_pack1_00.png",
+      "w": 1216,
+      "h": 730,
+      "src_x": 92,
+      "src_y": 36
+    },
+    {
+      "id": "win_pack1_01",
+      "file": "assets/ui/win_pack1/win_pack1_01.png",
+      "w": 616,
+      "h": 470,
+      "src_x": 1967,
+      "src_y": 186
+    },
+    {
+      "id": "win_pack1_02",
+      "file": "assets/ui/win_pack1/win_pack1_02.png",
+      "w": 506,
+      "h": 553,
+      "src_x": 1385,
+      "src_y": 375
+    },
+    {
+      "id": "win_pack1_03",
+      "file": "assets/ui/win_pack1/win_pack1_03.png",
+      "w": 588,
+      "h": 677,
+      "src_x": 747,
+      "src_y": 789
+    },
+    {
+      "id": "win_pack1_04",
+      "file": "assets/ui/win_pack1/win_pack1_04.png",
+      "w": 533,
+      "h": 650,
+      "src_x": 2013,
+      "src_y": 816
+    },
+    {
+      "id": "win_pack1_05",
+      "file": "assets/ui/win_pack1/win_pack1_05.png",
+      "w": 590,
+      "h": 586,
+      "src_x": 104,
+      "src_y": 880
+    },
+    {
+      "id": "win_pack1_06",
+      "file": "assets/ui/win_pack1/win_pack1_06.png",
+      "w": 220,
+      "h": 218,
+      "src_x": 1528,
+      "src_y": 1088
+    }
+  ],
+  "btn_pack": [
+    {
+      "id": "btn_pack_00",
+      "file": "assets/ui/btn_pack/btn_pack_00.png",
+      "w": 366,
+      "h": 133,
+      "src_x": 1424,
+      "src_y": 136
+    },
+    {
+      "id": "btn_pack_01",
+      "file": "assets/ui/btn_pack/btn_pack_01.png",
+      "w": 366,
+      "h": 133,
+      "src_x": 1827,
+      "src_y": 136
+    },
+    {
+      "id": "btn_pack_02",
+      "file": "assets/ui/btn_pack/btn_pack_02.png",
+      "w": 369,
+      "h": 133,
+      "src_x": 2230,
+      "src_y": 136
+    },
+    {
+      "id": "btn_pack_03",
+      "file": "assets/ui/btn_pack/btn_pack_03.png",
+      "w": 279,
+      "h": 126,
+      "src_x": 104,
+      "src_y": 143
+    },
+    {
+      "id": "btn_pack_04",
+      "file": "assets/ui/btn_pack/btn_pack_04.png",
+      "w": 279,
+      "h": 126,
+      "src_x": 413,
+      "src_y": 143
+    },
+    {
+      "id": "btn_pack_05",
+      "file": "assets/ui/btn_pack/btn_pack_05.png",
+      "w": 278,
+      "h": 125,
+      "src_x": 722,
+      "src_y": 143
+    },
+    {
+      "id": "btn_pack_06",
+      "file": "assets/ui/btn_pack/btn_pack_06.png",
+      "w": 280,
+      "h": 125,
+      "src_x": 1029,
+      "src_y": 143
+    },
+    {
+      "id": "btn_pack_07",
+      "file": "assets/ui/btn_pack/btn_pack_07.png",
+      "w": 279,
+      "h": 125,
+      "src_x": 104,
+      "src_y": 314
+    },
+    {
+      "id": "btn_pack_08",
+      "file": "assets/ui/btn_pack/btn_pack_08.png",
+      "w": 278,
+      "h": 125,
+      "src_x": 413,
+      "src_y": 314
+    },
+    {
+      "id": "btn_pack_09",
+      "file": "assets/ui/btn_pack/btn_pack_09.png",
+      "w": 278,
+      "h": 125,
+      "src_x": 722,
+      "src_y": 314
+    },
+    {
+      "id": "btn_pack_10",
+      "file": "assets/ui/btn_pack/btn_pack_10.png",
+      "w": 280,
+      "h": 126,
+      "src_x": 1029,
+      "src_y": 314
+    },
+    {
+      "id": "btn_pack_11",
+      "file": "assets/ui/btn_pack/btn_pack_11.png",
+      "w": 341,
+      "h": 132,
+      "src_x": 1436,
+      "src_y": 317
+    },
+    {
+      "id": "btn_pack_12",
+      "file": "assets/ui/btn_pack/btn_pack_12.png",
+      "w": 342,
+      "h": 132,
+      "src_x": 1839,
+      "src_y": 317
+    },
+    {
+      "id": "btn_pack_13",
+      "file": "assets/ui/btn_pack/btn_pack_13.png",
+      "w": 342,
+      "h": 132,
+      "src_x": 2243,
+      "src_y": 317
+    },
+    {
+      "id": "btn_pack_14",
+      "file": "assets/ui/btn_pack/btn_pack_14.png",
+      "w": 254,
+      "h": 253,
+      "src_x": 104,
+      "src_y": 565
+    },
+    {
+      "id": "btn_pack_15",
+      "file": "assets/ui/btn_pack/btn_pack_15.png",
+      "w": 253,
+      "h": 253,
+      "src_x": 421,
+      "src_y": 565
+    },
+    {
+      "id": "btn_pack_16",
+      "file": "assets/ui/btn_pack/btn_pack_16.png",
+      "w": 253,
+      "h": 255,
+      "src_x": 737,
+      "src_y": 564
+    },
+    {
+      "id": "btn_pack_17",
+      "file": "assets/ui/btn_pack/btn_pack_17.png",
+      "w": 267,
+      "h": 262,
+      "src_x": 1046,
+      "src_y": 561
+    },
+    {
+      "id": "btn_pack_18",
+      "file": "assets/ui/btn_pack/btn_pack_18.png",
+      "w": 369,
+      "h": 250,
+      "src_x": 104,
+      "src_y": 927
+    },
+    {
+      "id": "btn_pack_19",
+      "file": "assets/ui/btn_pack/btn_pack_19.png",
+      "w": 369,
+      "h": 251,
+      "src_x": 522,
+      "src_y": 927
+    },
+    {
+      "id": "btn_pack_20",
+      "file": "assets/ui/btn_pack/btn_pack_20.png",
+      "w": 369,
+      "h": 252,
+      "src_x": 941,
+      "src_y": 926
+    },
+    {
+      "id": "btn_pack_21",
+      "file": "assets/ui/btn_pack/btn_pack_21.png",
+      "w": 372,
+      "h": 253,
+      "src_x": 1357,
+      "src_y": 926
+    },
+    {
+      "id": "btn_pack_22",
+      "file": "assets/ui/btn_pack/btn_pack_22.png",
+      "w": 628,
+      "h": 455,
+      "src_x": 1909,
+      "src_y": 944
+    },
+    {
+      "id": "btn_pack_23",
+      "file": "assets/ui/btn_pack/btn_pack_23.png",
+      "w": 1216,
+      "h": 148,
+      "src_x": 101,
+      "src_y": 1265
+    },
+    {
+      "id": "btn_pack_24",
+      "file": "assets/ui/btn_pack/btn_pack_24.png",
+      "w": 101,
+      "h": 101,
+      "src_x": 1524,
+      "src_y": 1288
+    }
+  ],
+  "hud_pack": [
+    {
+      "id": "hud_pack_00",
+      "file": "assets/ui/hud_pack/hud_pack_00.png",
+      "w": 1176,
+      "h": 400,
+      "src_x": 91,
+      "src_y": 90
+    },
+    {
+      "id": "hud_pack_01",
+      "file": "assets/ui/hud_pack/hud_pack_01.png",
+      "w": 698,
+      "h": 141,
+      "src_x": 1312,
+      "src_y": 158
+    },
+    {
+      "id": "hud_pack_02",
+      "file": "assets/ui/hud_pack/hud_pack_02.png",
+      "w": 536,
+      "h": 98,
+      "src_x": 2059,
+      "src_y": 169
+    },
+    {
+      "id": "hud_pack_03",
+      "file": "assets/ui/hud_pack/hud_pack_03.png",
+      "w": 646,
+      "h": 78,
+      "src_x": 497,
+      "src_y": 350
+    },
+    {
+      "id": "hud_pack_04",
+      "file": "assets/ui/hud_pack/hud_pack_04.png",
+      "w": 538,
+      "h": 78,
+      "src_x": 1392,
+      "src_y": 350
+    },
+    {
+      "id": "hud_pack_05",
+      "file": "assets/ui/hud_pack/hud_pack_05.png",
+      "w": 426,
+      "h": 58,
+      "src_x": 2113,
+      "src_y": 306
+    },
+    {
+      "id": "hud_pack_06",
+      "file": "assets/ui/hud_pack/hud_pack_06.png",
+      "w": 530,
+      "h": 442,
+      "src_x": 2058,
+      "src_y": 429
+    },
+    {
+      "id": "hud_pack_07",
+      "file": "assets/ui/hud_pack/hud_pack_07.png",
+      "w": 343,
+      "h": 342,
+      "src_x": 121,
+      "src_y": 588
+    },
+    {
+      "id": "hud_pack_08",
+      "file": "assets/ui/hud_pack/hud_pack_08.png",
+      "w": 342,
+      "h": 342,
+      "src_x": 532,
+      "src_y": 589
+    },
+    {
+      "id": "hud_pack_09",
+      "file": "assets/ui/hud_pack/hud_pack_09.png",
+      "w": 241,
+      "h": 242,
+      "src_x": 972,
+      "src_y": 628
+    },
+    {
+      "id": "hud_pack_10",
+      "file": "assets/ui/hud_pack/hud_pack_10.png",
+      "w": 243,
+      "h": 242,
+      "src_x": 1269,
+      "src_y": 628
+    },
+    {
+      "id": "hud_pack_11",
+      "file": "assets/ui/hud_pack/hud_pack_11.png",
+      "w": 243,
+      "h": 242,
+      "src_x": 1567,
+      "src_y": 628
+    },
+    {
+      "id": "hud_pack_12",
+      "file": "assets/ui/hud_pack/hud_pack_12.png",
+      "w": 560,
+      "h": 231,
+      "src_x": 2025,
+      "src_y": 940
+    },
+    {
+      "id": "hud_pack_13",
+      "file": "assets/ui/hud_pack/hud_pack_13.png",
+      "w": 418,
+      "h": 418,
+      "src_x": 101,
+      "src_y": 1016
+    },
+    {
+      "id": "hud_pack_14",
+      "file": "assets/ui/hud_pack/hud_pack_14.png",
+      "w": 1061,
+      "h": 417,
+      "src_x": 885,
+      "src_y": 1005
+    },
+    {
+      "id": "hud_pack_15",
+      "file": "assets/ui/hud_pack/hud_pack_15.png",
+      "w": 160,
+      "h": 161,
+      "src_x": 590,
+      "src_y": 1146
+    },
+    {
+      "id": "hud_pack_16",
+      "file": "assets/ui/hud_pack/hud_pack_16.png",
+      "w": 183,
+      "h": 181,
+      "src_x": 2169,
+      "src_y": 1235
+    },
+    {
+      "id": "hud_pack_17",
+      "file": "assets/ui/hud_pack/hud_pack_17.png",
+      "w": 183,
+      "h": 181,
+      "src_x": 2402,
+      "src_y": 1235
+    }
+  ],
+  "win_pack2": [
+    {
+      "id": "win_pack2_00",
+      "file": "assets/ui/win_pack2/win_pack2_00.png",
+      "w": 924,
+      "h": 933,
+      "src_x": 56,
+      "src_y": 43
+    },
+    {
+      "id": "win_pack2_01",
+      "file": "assets/ui/win_pack2/win_pack2_01.png",
+      "w": 520,
+      "h": 920,
+      "src_x": 1007,
+      "src_y": 58
+    },
+    {
+      "id": "win_pack2_02",
+      "file": "assets/ui/win_pack2/win_pack2_02.png",
+      "w": 820,
+      "h": 111,
+      "src_x": 1623,
+      "src_y": 59
+    },
+    {
+      "id": "win_pack2_03",
+      "file": "assets/ui/win_pack2/win_pack2_03.png",
+      "w": 637,
+      "h": 481,
+      "src_x": 1585,
+      "src_y": 190
+    },
+    {
+      "id": "win_pack2_04",
+      "file": "assets/ui/win_pack2/win_pack2_04.png",
+      "w": 137,
+      "h": 136,
+      "src_x": 2305,
+      "src_y": 227
+    },
+    {
+      "id": "win_pack2_05",
+      "file": "assets/ui/win_pack2/win_pack2_05.png",
+      "w": 92,
+      "h": 690,
+      "src_x": 2328,
+      "src_y": 430
+    },
+    {
+      "id": "win_pack2_06",
+      "file": "assets/ui/win_pack2/win_pack2_06.png",
+      "w": 672,
+      "h": 432,
+      "src_x": 1568,
+      "src_y": 701
+    },
+    {
+      "id": "win_pack2_07",
+      "file": "assets/ui/win_pack2/win_pack2_07.png",
+      "w": 894,
+      "h": 585,
+      "src_x": 73,
+      "src_y": 1036
+    },
+    {
+      "id": "win_pack2_08",
+      "file": "assets/ui/win_pack2/win_pack2_08.png",
+      "w": 469,
+      "h": 143,
+      "src_x": 1033,
+      "src_y": 999
+    },
+    {
+      "id": "win_pack2_09",
+      "file": "assets/ui/win_pack2/win_pack2_09.png",
+      "w": 440,
+      "h": 194,
+      "src_x": 1031,
+      "src_y": 1200
+    },
+    {
+      "id": "win_pack2_10",
+      "file": "assets/ui/win_pack2/win_pack2_10.png",
+      "w": 442,
+      "h": 195,
+      "src_x": 1516,
+      "src_y": 1199
+    },
+    {
+      "id": "win_pack2_11",
+      "file": "assets/ui/win_pack2/win_pack2_11.png",
+      "w": 415,
+      "h": 94,
+      "src_x": 2020,
+      "src_y": 1207
+    },
+    {
+      "id": "win_pack2_12",
+      "file": "assets/ui/win_pack2/win_pack2_12.png",
+      "w": 415,
+      "h": 94,
+      "src_x": 2020,
+      "src_y": 1311
+    },
+    {
+      "id": "win_pack2_13",
+      "file": "assets/ui/win_pack2/win_pack2_13.png",
+      "w": 442,
+      "h": 196,
+      "src_x": 1030,
+      "src_y": 1418
+    },
+    {
+      "id": "win_pack2_14",
+      "file": "assets/ui/win_pack2/win_pack2_14.png",
+      "w": 442,
+      "h": 195,
+      "src_x": 1516,
+      "src_y": 1418
+    },
+    {
+      "id": "win_pack2_15",
+      "file": "assets/ui/win_pack2/win_pack2_15.png",
+      "w": 432,
+      "h": 186,
+      "src_x": 2011,
+      "src_y": 1420
+    }
+  ],
+  "npcs_hd": {
+    "npc_hd_a_row0": {
+      "id": "npc_hd_a_row0",
+      "file": "assets/npcs_hd/npc_hd_a_row0_spritesheet.png",
+      "cell_w": 128,
+      "cell_h": 160,
+      "frames": 8
+    },
+    "npc_hd_a_row1": {
+      "id": "npc_hd_a_row1",
+      "file": "assets/npcs_hd/npc_hd_a_row1_spritesheet.png",
+      "cell_w": 128,
+      "cell_h": 160,
+      "frames": 8
+    },
+    "npc_hd_a_row2": {
+      "id": "npc_hd_a_row2",
+      "file": "assets/npcs_hd/npc_hd_a_row2_spritesheet.png",
+      "cell_w": 128,
+      "cell_h": 160,
+      "frames": 8
+    },
+    "npc_hd_a_row3": {
+      "id": "npc_hd_a_row3",
+      "file": "assets/npcs_hd/npc_hd_a_row3_spritesheet.png",
+      "cell_w": 128,
+      "cell_h": 160,
+      "frames": 8
+    },
+    "npc_hd_a_row4": {
+      "id": "npc_hd_a_row4",
+      "file": "assets/npcs_hd/npc_hd_a_row4_spritesheet.png",
+      "cell_w": 128,
+      "cell_h": 160,
+      "frames": 8
+    },
+    "npc_hd_a_row5": {
+      "id": "npc_hd_a_row5",
+      "file": "assets/npcs_hd/npc_hd_a_row5_spritesheet.png",
+      "cell_w": 128,
+      "cell_h": 160,
+      "frames": 7
+    },
+    "npc_hd_b_row0": {
+      "id": "npc_hd_b_row0",
+      "file": "assets/npcs_hd/npc_hd_b_row0_spritesheet.png",
+      "cell_w": 128,
+      "cell_h": 160,
+      "frames": 12
+    },
+    "npc_hd_b_row1": {
+      "id": "npc_hd_b_row1",
+      "file": "assets/npcs_hd/npc_hd_b_row1_spritesheet.png",
+      "cell_w": 128,
+      "cell_h": 160,
+      "frames": 12
+    },
+    "npc_hd_b_row2": {
+      "id": "npc_hd_b_row2",
+      "file": "assets/npcs_hd/npc_hd_b_row2_spritesheet.png",
+      "cell_w": 128,
+      "cell_h": 160,
+      "frames": 12
+    },
+    "npc_hd_b_row3": {
+      "id": "npc_hd_b_row3",
+      "file": "assets/npcs_hd/npc_hd_b_row3_spritesheet.png",
+      "cell_w": 128,
+      "cell_h": 160,
+      "frames": 12
+    },
+    "npc_hd_b_row4": {
+      "id": "npc_hd_b_row4",
+      "file": "assets/npcs_hd/npc_hd_b_row4_spritesheet.png",
+      "cell_w": 128,
+      "cell_h": 160,
+      "frames": 12
+    },
+    "npc_hd_b_row5": {
+      "id": "npc_hd_b_row5",
+      "file": "assets/npcs_hd/npc_hd_b_row5_spritesheet.png",
+      "cell_w": 128,
+      "cell_h": 160,
+      "frames": 12
+    }
+  }
+}
