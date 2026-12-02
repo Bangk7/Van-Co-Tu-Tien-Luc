@@ -1,6 +1,24 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+ <script>
+window.addEventListener('error', function(e) {
+  document.body.insertAdjacentHTML('afterbegin',
+    '<div style="position:fixed;inset:0;z-index:99999;background:#1a0505;color:#ff8080;padding:16px;font:13px/1.4 monospace;overflow:auto">' +
+    '<b>JS ERROR:</b> ' + e.message + '<br>' +
+    '<b>FILE:</b> ' + e.filename + ':' + e.lineno + ':' + e.colno +
+    '</div>'
+  );
+});
+window.addEventListener('unhandledrejection', function(e) {
+  document.body.insertAdjacentHTML('afterbegin',
+    '<div style="position:fixed;inset:0;z-index:99999;background:#1a0505;color:#ff8080;padding:16px;font:13px/1.4 monospace;overflow:auto">' +
+    '<b>PROMISE ERROR:</b> ' + (e.reason && e.reason.message ? e.reason.message : e.reason) +
+    '</div>'
+  );
+});
+</script>
+
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>Vạn Cổ Tu Tiên Lục — 16-Bit Tiên Hiệp RPG</title>
