@@ -1,24 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
- <script>
-window.addEventListener('error', function(e) {
-  document.body.insertAdjacentHTML('afterbegin',
-    '<div style="position:fixed;inset:0;z-index:99999;background:#1a0505;color:#ff8080;padding:16px;font:13px/1.4 monospace;overflow:auto">' +
-    '<b>JS ERROR:</b> ' + e.message + '<br>' +
-    '<b>FILE:</b> ' + e.filename + ':' + e.lineno + ':' + e.colno +
-    '</div>'
-  );
-});
-window.addEventListener('unhandledrejection', function(e) {
-  document.body.insertAdjacentHTML('afterbegin',
-    '<div style="position:fixed;inset:0;z-index:99999;background:#1a0505;color:#ff8080;padding:16px;font:13px/1.4 monospace;overflow:auto">' +
-    '<b>PROMISE ERROR:</b> ' + (e.reason && e.reason.message ? e.reason.message : e.reason) +
-    '</div>'
-  );
-});
-</script>
-
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>Vạn Cổ Tu Tiên Lục — 16-Bit Tiên Hiệp RPG</title>
@@ -64,48 +46,49 @@ window.addEventListener('unhandledrejection', function(e) {
     box-shadow: inset 0 0 90px rgba(0,0,0,0.65);
   }
   .cs-header {
-    position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 5;
+    position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 5;
+    width: min(420px, 36vw);
     background: linear-gradient(180deg, rgba(42,24,14,0.94), rgba(22,12,8,0.94));
-    border: 2px solid #d8a548; border-radius: 8px; padding: 8px 28px;
+    border: 2px solid #d8a548; border-radius: 8px; padding: 6px 16px;
     text-align: center; box-shadow: 0 6px 20px rgba(0,0,0,0.75);
   }
-  .cs-header h1 { font-size: clamp(18px, 2.5vw, 26px); color: #ffe08a; letter-spacing: 2px; text-shadow: 0 2px 4px #000; }
-  .cs-header p { font-size: 12px; color: #d4b88c; }
+  .cs-header h1 { font-size: clamp(16px, 2.2vw, 24px); color: #ffe08a; letter-spacing: 1.5px; text-shadow: 0 2px 4px #000; }
+  .cs-header p { font-size: 11px; color: #d4b88c; line-height: 1.25; }
 
   .cs-stage-canvas {
     position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none;
   }
 
   .cs-panel-left, .cs-panel-right {
-    position: absolute; top: 50%; transform: translateY(-50%); z-index: 6;
-    width: min(300px, 31vw); max-height: 78vh; overflow-y: auto;
+    position: absolute; top: 52%; transform: translateY(-50%); z-index: 6;
+    width: min(295px, 30vw); max-height: 74vh; overflow-y: auto;
     background: linear-gradient(180deg, rgba(34,20,13,0.92), rgba(19,11,8,0.94));
-    border: 2px solid #c6923a; border-radius: 10px; padding: 14px;
+    border: 2px solid #c6923a; border-radius: 10px; padding: 12px;
     box-shadow: 0 12px 32px rgba(0,0,0,0.8), inset 0 0 16px rgba(212,164,76,0.18);
   }
-  .cs-panel-left { left: 2.5vw; }
-  .cs-panel-right { right: 2.5vw; }
+  .cs-panel-left { left: 2vw; }
+  .cs-panel-right { right: 2vw; }
 
   .cs-sec-title {
-    font-size: 14px; font-weight: 700; color: #ffd470;
-    border-bottom: 1px solid rgba(212,164,76,0.35); padding-bottom: 5px; margin-bottom: 10px;
-    text-transform: uppercase; letter-spacing: 0.8px;
+    font-size: 13px; font-weight: 700; color: #ffd470;
+    border-bottom: 1px solid rgba(212,164,76,0.35); padding-bottom: 4px; margin-bottom: 8px;
+    text-transform: uppercase; letter-spacing: 0.7px;
   }
-  .gender-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .gender-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
   .g-btn {
-    padding: 9px 6px; border-radius: 7px; border: 2px solid #6f4c23;
-    background: #24150e; color: #d6be96; font-weight: 700; font-size: 13px; cursor: pointer;
+    padding: 8px 6px; border-radius: 7px; border: 2px solid #6f4c23;
+    background: #24150e; color: #d6be96; font-weight: 700; font-size: 12px; cursor: pointer;
     transition: all 0.15s;
   }
   .g-btn.active {
     border-color: #ffd66b; background: linear-gradient(180deg, #5c3718, #361e0c);
     color: #fff3cc; box-shadow: 0 0 12px rgba(255,214,107,0.45);
   }
-  .name-input-wrap { display: flex; gap: 6px; margin-bottom: 12px; }
+  .name-input-wrap { display: flex; gap: 6px; margin-bottom: 10px; }
   .name-input {
-    flex: 1; min-width: 0; padding: 8px 10px; border-radius: 6px;
+    flex: 1; min-width: 0; padding: 7px 10px; border-radius: 6px;
     border: 1px solid #9e7132; background: #140c08; color: #ffe8b3;
-    font-size: 14px; font-weight: 600; outline: none;
+    font-size: 13px; font-weight: 600; outline: none;
   }
   .dice-btn {
     padding: 0 10px; border-radius: 6px; border: 1px solid #c6923a;
@@ -113,24 +96,24 @@ window.addEventListener('unhandledrejection', function(e) {
   }
   .origin-grid { display: flex; flex-direction: column; gap: 6px; }
   .origin-card {
-    padding: 8px 10px; border-radius: 7px; border: 1px solid #5e3f1d;
+    padding: 7px 9px; border-radius: 7px; border: 1px solid #5e3f1d;
     background: rgba(20,12,8,0.75); cursor: pointer; transition: 0.15s;
   }
   .origin-card.active {
     border-color: #ffcf5c; background: rgba(84,50,20,0.65);
     box-shadow: inset 0 0 10px rgba(255,207,92,0.3);
   }
-  .origin-card .o-name { font-size: 13px; font-weight: 700; color: #ffdf8e; }
+  .origin-card .o-name { font-size: 12px; font-weight: 700; color: #ffdf8e; }
   .origin-card .o-desc { font-size: 11px; color: #cbb28b; margin-top: 2px; }
 
-  .anim-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 12px; }
+  .anim-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 10px; }
   .anim-btn {
     padding: 6px; border-radius: 6px; border: 1px solid #6b4922;
     background: #1f130c; color: #e2caa2; font-size: 12px; cursor: pointer;
   }
   .anim-btn.active { border-color: #67e8f9; background: #12333d; color: #cffafe; font-weight: 700; }
 
-  .realm-preview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 12px; }
+  .realm-preview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 10px; }
   .rp-btn {
     padding: 5px 3px; border-radius: 5px; border: 1px solid #593b1b;
     background: #1b100a; color: #cbb28c; font-size: 11px; cursor: pointer; text-align: center;
@@ -141,20 +124,20 @@ window.addEventListener('unhandledrejection', function(e) {
   .stat-line span:last-child { color: #7ef9a9; font-weight: 700; }
 
   .cs-footer {
-    position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 6;
+    position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 6;
     display: flex; gap: 12px; align-items: center;
   }
   .start-btn {
-    padding: 12px 34px; border-radius: 9px; border: 2px solid #ffe28a;
+    padding: 10px 28px; border-radius: 9px; border: 2px solid #ffe28a;
     background: linear-gradient(180deg, #b86f1e, #6e390c);
-    color: #fff8dc; font-size: 17px; font-weight: 800; letter-spacing: 1.2px;
+    color: #fff8dc; font-size: 15px; font-weight: 800; letter-spacing: 1px;
     cursor: pointer; box-shadow: 0 6px 24px rgba(0,0,0,0.85), 0 0 18px rgba(255,196,64,0.5);
   }
   .start-btn:active { transform: scale(0.97); }
   .load-save-btn {
-    padding: 12px 20px; border-radius: 9px; border: 2px solid #5eead4;
+    padding: 10px 18px; border-radius: 9px; border: 2px solid #5eead4;
     background: linear-gradient(180deg, #134e4a, #0b2e2c);
-    color: #ccfbf1; font-size: 14px; font-weight: 700; cursor: pointer;
+    color: #ccfbf1; font-size: 13px; font-weight: 700; cursor: pointer;
     box-shadow: 0 6px 20px rgba(0,0,0,0.8);
   }
 
@@ -351,7 +334,7 @@ window.addEventListener('unhandledrejection', function(e) {
 <div id="char-select-screen">
   <div class="cs-header">
     <h1>KHỞI TẠO ĐẠO HỮU</h1>
-    <p>Chọn căn cốt, giới tính &amp; đạo hiệu trước khi bước vào con đường nghịch thiên cải mệnh</p>
+    <p>Chọn căn cốt, giới tính &amp; đạo hiệu trước khi bước vào tiên lộ</p>
   </div>
 
   <canvas id="cs-stage-canvas" class="cs-stage-canvas"></canvas>
@@ -455,16 +438,32 @@ window.addEventListener('unhandledrejection', function(e) {
 
 <script src="data/game_bundle.js"></script>
 <script>
-const GD = window.GAME_DATA;
-const LEVELS = GD.canh_gioi.levels;
-const REGIONS = GD.quai_vat.regions;
-const MONSTERS_DB = GD.quai_vat.monsters;
-const ITEMS_DB = GD.vat_pham.items;
-const MANIFEST = GD.sprites_manifest;
-const CHAR_OUTFITS = GD.char_outfits;
-const MAPS_META = GD.maps_manifest.maps;
-const ITEMS_SHEET = GD.items_sheet;
-const UI_META = GD.ui_manifest;
+const FALLBACK_LEVELS = [
+  { level: 1, full_name: 'Luyện Khí tầng 1', hp: 122, mp: 66, attack: 22, defense: 10, exp_to_next: 50, is_breakthrough: false },
+  { level: 2, full_name: 'Luyện Khí tầng 2', hp: 150, mp: 80, attack: 28, defense: 13, exp_to_next: 90, is_breakthrough: false },
+  { level: 9, full_name: 'Luyện Khí tầng 9', hp: 360, mp: 190, attack: 68, defense: 34, exp_to_next: 400, is_breakthrough: true, breakthrough_success_pct: 85, breakthrough_cost_stone: 20 },
+  { level: 10, full_name: 'Trúc Cơ sơ kỳ', hp: 480, mp: 250, attack: 92, defense: 46, exp_to_next: 550, is_breakthrough: false }
+];
+
+const FALLBACK_REGIONS = [
+  { region_id: 1, name: 'Thanh Ngưu Thôn', recommended_realm: 'Luyện Khí', min_level: 1, max_level: 9, description: 'Thôn trang thanh tịnh nơi tân tu sĩ bước chân vào tiên đạo.' },
+  { region_id: 2, name: 'Hắc Mộc Đầm Lầy', recommended_realm: 'Trúc Cơ', min_level: 10, max_level: 18, description: 'Đầm lầy sương độc tràn ngập yêu thú đầm lầy.' }
+];
+
+const GD = window.GAME_DATA || {};
+const LEVELS = (GD.canh_gioi && Array.isArray(GD.canh_gioi.levels) && GD.canh_gioi.levels.length > 0)
+  ? GD.canh_gioi.levels
+  : FALLBACK_LEVELS;
+const REGIONS = (GD.quai_vat && Array.isArray(GD.quai_vat.regions) && GD.quai_vat.regions.length > 0)
+  ? GD.quai_vat.regions
+  : FALLBACK_REGIONS;
+const MONSTERS_DB = (GD.quai_vat && Array.isArray(GD.quai_vat.monsters)) ? GD.quai_vat.monsters : [];
+const ITEMS_DB = (GD.vat_pham && Array.isArray(GD.vat_pham.items)) ? GD.vat_pham.items : [];
+const MANIFEST = GD.sprites_manifest || { characters: {}, monsters: {}, npcs: {}, effects: {} };
+const CHAR_OUTFITS = GD.char_outfits || { male_by_realm_id: {} };
+const MAPS_META = (GD.maps_manifest && GD.maps_manifest.maps) ? GD.maps_manifest.maps : {};
+const ITEMS_SHEET = GD.items_sheet || { icons: {} };
+const UI_META = GD.ui_manifest || { npcs_hd: {} };
 
 const ORIGINS = [
   { id: 'kiem_tu', name: 'Thiên Kiếm Linh Căn', desc: '+15% Công Kích, khởi đầu kèm Thanh Phong Kiếm', atkPct: 0.15, defPct: 0, hpPct: 0, mpPct: 0.05, starterWeapon: 'wp_t1_thuong' },
@@ -478,19 +477,18 @@ const DAO_NAMES = [
   'Thẩm Lãng', 'Tần Vũ', 'Lâm Động', 'Tiêu Viêm'
 ];
 
-// Asset loader
 const IMG_CACHE = {};
 function loadImg(src) {
+  if (!src) return Promise.resolve(null);
   if (IMG_CACHE[src]) return Promise.resolve(IMG_CACHE[src]);
   return new Promise(res => {
     const im = new Image();
     im.onload = () => { IMG_CACHE[src] = im; res(im); };
-    im.onerror = () => { console.warn('Missing img:', src); res(null); };
+    im.onerror = () => { res(null); };
     im.src = src;
   });
 }
 
-// Character creation state
 let csState = {
   gender: 'male',
   originId: 'kiem_tu',
@@ -500,7 +498,6 @@ let csState = {
   frameTimer: 0
 };
 
-// Active Player & World state
 let player = null;
 let world = {
   regionId: 1,
@@ -521,6 +518,26 @@ let world = {
 const keys = {};
 let joyVec = { x: 0, y: 0, active: false };
 
+function getCharSheetId(gender, realmId) {
+  if (gender === 'female') return 'char_female';
+  const fromOutfit = CHAR_OUTFITS.male_by_realm_id && CHAR_OUTFITS.male_by_realm_id[String(realmId)];
+  if (fromOutfit && MANIFEST.characters && MANIFEST.characters[fromOutfit]) return fromOutfit;
+  const map = { 1:'char_white', 2:'char_blue', 3:'char_yellow', 4:'char_cyan', 5:'char_brown', 6:'char_red', 7:'char_purple', 8:'char_black', 9:'char_silver' };
+  return map[realmId] || 'char_white';
+}
+
+function getAnimInfo(meta, animName) {
+  if (!meta) return { row: 0, frames: 4, cellW: 64, cellH: 64 };
+  const cellW = meta.cell_w || 64;
+  const cellH = meta.cell_h || 64;
+  const anims = meta.anims || {};
+  const found = anims[animName] || anims.idle || anims.walk_down || anims.walk || Object.values(anims)[0];
+  if (found && typeof found.row === 'number') {
+    return { row: found.row, frames: Math.max(1, found.frames || 4), cellW, cellH };
+  }
+  return { row: 0, frames: 4, cellW, cellH };
+}
+
 async function preloadCoreAssets() {
   const urls = [
     'assets/bg/char_select_bg.png',
@@ -531,28 +548,30 @@ async function preloadCoreAssets() {
     'assets/effects/fx_hoi_phuc/fx_hoi_phuc_spritesheet.png',
     'assets/effects/fx_kiem_quang/fx_kiem_quang_spritesheet.png'
   ];
-  Object.keys(CHAR_OUTFITS.male_by_realm_id).forEach(cid => {
+
+  Object.keys(MANIFEST.characters || {}).forEach(cid => {
     urls.push(`assets/characters/${cid}/${cid}_spritesheet.png`);
   });
-  Object.keys(MANIFEST.npcs).forEach(nid => {
+  Object.keys(MANIFEST.npcs || {}).forEach(nid => {
     urls.push(`assets/npcs/${nid}/${nid}_spritesheet.png`);
   });
-  Object.values(UI_META.npcs_hd).forEach(n => urls.push(n.file));
-  Object.values(MAPS_META).forEach(m => urls.push(`assets/maps/${m.file}`));
-
-  // Preload region 1 monsters immediately, others lazy-loaded on region switch
+  Object.values(MAPS_META || {}).forEach(m => {
+    if (m && m.file) urls.push(`assets/maps/${m.file}`);
+  });
   MONSTERS_DB.filter(m => m.region_id === 1).forEach(m => {
     urls.push(`assets/monsters/${m.id}/${m.id}_spritesheet.png`);
   });
 
+  const uniqueUrls = Array.from(new Set(urls));
   let loaded = 0;
   const fillEl = document.getElementById('load-fill');
   const txtEl = document.getElementById('load-txt');
-  await Promise.all(urls.map(u => loadImg(u).then(() => {
+
+  await Promise.all(uniqueUrls.map(u => loadImg(u).then(() => {
     loaded++;
-    const pct = Math.round((loaded / urls.length) * 100);
-    fillEl.style.width = pct + '%';
-    txtEl.textContent = `Đang ngưng tụ linh khí... ${pct}% (${loaded}/${urls.length})`;
+    const pct = uniqueUrls.length > 0 ? Math.round((loaded / uniqueUrls.length) * 100) : 100;
+    if (fillEl) fillEl.style.width = pct + '%';
+    if (txtEl) txtEl.textContent = `Đang ngưng tụ linh khí... ${pct}% (${loaded}/${uniqueUrls.length})`;
   })));
 
   document.getElementById('loading-screen').style.display = 'none';
@@ -614,15 +633,9 @@ function setPreviewRealm(rId, btn) {
   if (btn) btn.classList.add('active');
 }
 
-function getCharSheetId(gender, realmId) {
-  if (gender === 'female') return 'char_female';
-  const map = { 1:'char_white', 2:'char_blue', 3:'char_yellow', 4:'char_cyan', 5:'char_brown', 6:'char_red', 7:'char_purple', 8:'char_black', 9:'char_silver' };
-  return map[realmId] || 'char_white';
-}
-
 function updateCSStatsPreview() {
-  const base = LEVELS[0];
-  const orig = ORIGINS.find(o => o.id === csState.originId);
+  const base = LEVELS[0] || FALLBACK_LEVELS[0];
+  const orig = ORIGINS.find(o => o.id === csState.originId) || ORIGINS[0];
   const hp = Math.round(base.hp * (1 + orig.hpPct));
   const mp = Math.round(base.mp * (1 + orig.mpPct));
   const atk = Math.round(base.attack * (1 + orig.atkPct));
@@ -638,100 +651,109 @@ function updateCSStatsPreview() {
 
 let lastCSTime = 0;
 function loopCharSelectPreview(ts) {
-  if (document.getElementById('char-select-screen').style.display === 'none') return;
-  const dt = (ts - lastCSTime) / 1000;
+  const csScreen = document.getElementById('char-select-screen');
+  if (!csScreen || csScreen.style.display === 'none') return;
+  const dt = Math.min(0.05, ((ts - lastCSTime) / 1000) || 0.016);
   lastCSTime = ts;
 
   const canvas = document.getElementById('cs-stage-canvas');
   if (canvas.width !== window.innerWidth || canvas.height !== window.innerHeight) {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    canvas.width = Math.max(1, window.innerWidth);
+    canvas.height = Math.max(1, window.innerHeight);
   }
   const ctx = canvas.getContext('2d');
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
   const sheetId = getCharSheetId(csState.gender, csState.previewRealm);
-  const meta = MANIFEST.characters[sheetId];
+  const meta = MANIFEST.characters && MANIFEST.characters[sheetId];
   const img = IMG_CACHE[`assets/characters/${sheetId}/${sheetId}_spritesheet.png`];
-  const animData = meta.anims[csState.previewAnim] || meta.anims.idle;
+  const animInfo = getAnimInfo(meta, csState.previewAnim);
 
   csState.frameTimer += dt;
   if (csState.frameTimer >= 0.12) {
     csState.frameTimer = 0;
-    csState.frameIdx = (csState.frameIdx + 1) % animData.frames;
+    csState.frameIdx = (csState.frameIdx + 1) % animInfo.frames;
   }
 
-  // Draw spiritual aura on the stone altar center
   const cx = canvas.width * 0.5;
   const cy = canvas.height * 0.67;
   const pulse = 1 + Math.sin(ts * 0.004) * 0.08;
   const grad = ctx.createRadialGradient(cx, cy, 10, cx, cy, 130 * pulse);
-  grad.addColorStop(0, 'rgba(255, 224, 120, 0.35)');
-  grad.addColorStop(0.5, 'rgba(94, 234, 212, 0.16)');
+  grad.addColorStop(0, 'rgba(255, 224, 120, 0.38)');
+  grad.addColorStop(0.5, 'rgba(94, 234, 212, 0.18)');
   grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
   ctx.fillStyle = grad;
   ctx.beginPath();
   ctx.ellipse(cx, cy, 145 * pulse, 55 * pulse, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  if (img) {
+  if (img && img.width > 0) {
     const scale = Math.max(2.6, Math.min(3.6, canvas.height / 210));
-    const dw = meta.cell_w * scale;
-    const dh = meta.cell_h * scale;
-    const sx = csState.frameIdx * meta.cell_w;
-    const sy = animData.row * meta.cell_h;
+    const dw = animInfo.cellW * scale;
+    const dh = animInfo.cellH * scale;
+    const maxCols = Math.max(1, Math.floor(img.width / animInfo.cellW));
+    const col = csState.frameIdx % maxCols;
+    const sy = Math.min(img.height - animInfo.cellH, Math.max(0, animInfo.row * animInfo.cellH));
     ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(img, sx, sy, meta.cell_w, meta.cell_h, cx - dw * 0.5, cy - dh * 0.86, dw, dh);
+    ctx.drawImage(img, col * animInfo.cellW, sy, animInfo.cellW, animInfo.cellH, cx - dw * 0.5, cy - dh * 0.86, dw, dh);
   }
 
   requestAnimationFrame(loopCharSelectPreview);
 }
 
-// Find item helper
 function getItemDef(id) {
   return ITEMS_DB.find(i => i.id === id);
 }
 
 function startNewGame() {
-  const rawName = document.getElementById('char-name-input').value.trim();
-  const name = rawName || 'Vô Danh Đạo Hữu';
-  const orig = ORIGINS.find(o => o.id === csState.originId);
+  try {
+    const rawName = document.getElementById('char-name-input').value.trim();
+    const name = rawName || 'Vô Danh Đạo Hữu';
+    const orig = ORIGINS.find(o => o.id === csState.originId) || ORIGINS[0];
 
-  player = {
-    name,
-    gender: csState.gender,
-    originId: csState.originId,
-    level: 1,
-    exp: 0,
-    hp: 122,
-    mp: 66,
-    nganLuong: 300,
-    linhThach: 80,
-    x: 1376,
-    y: 1260,
-    dir: 'down',
-    anim: 'idle',
-    frame: 0,
-    frameTimer: 0,
-    atkCooldown: 0,
-    sk1Cooldown: 0,
-    sk2Cooldown: 0,
-    meditating: false,
-    flyingSword: false,
-    equip: { weapon: null, armor: null, hat: null, boots: null, ring: null },
-    bag: [
+    const bagItems = [
       { uid: 'u1', id: 'dan_hoi_khi_t1', qty: 8 },
       { uid: 'u2', id: 'dan_hoi_linh_t1', qty: 6 },
-      { uid: 'u3', id: 'dan_tu_khi_t1', qty: 3 },
-      { uid: 'u4', id: orig.starterWeapon, qty: 1 }
-    ]
-  };
-  // Auto-equip starter item
-  const stItem = player.bag.find(b => b.id === orig.starterWeapon);
-  if (stItem) equipItem(stItem.uid, true);
+      { uid: 'u3', id: 'dan_tu_khi_t1', qty: 3 }
+    ];
+    if (orig.starterWeapon && getItemDef(orig.starterWeapon)) {
+      bagItems.push({ uid: 'u4', id: orig.starterWeapon, qty: 1 });
+    }
 
-  recalcPlayerStats(true);
-  enterGameWorld();
+    player = {
+      name,
+      gender: csState.gender,
+      originId: orig.id,
+      level: 1,
+      exp: 0,
+      hp: 122,
+      mp: 66,
+      nganLuong: 300,
+      linhThach: 80,
+      x: 1376,
+      y: 1260,
+      dir: 'down',
+      anim: 'idle',
+      frame: 0,
+      frameTimer: 0,
+      atkCooldown: 0,
+      sk1Cooldown: 0,
+      sk2Cooldown: 0,
+      meditating: false,
+      flyingSword: false,
+      equip: { weapon: null, armor: null, hat: null, boots: null, ring: null },
+      bag: bagItems
+    };
+
+    const stItem = player.bag.find(b => b.id === orig.starterWeapon);
+    if (stItem) equipItem(stItem.uid, true);
+
+    recalcPlayerStats(true);
+    enterGameWorld();
+  } catch (err) {
+    console.error('startNewGame error:', err);
+    addToast('Lỗi khởi tạo nhân vật: ' + err.message);
+  }
 }
 
 function continueSavedGame() {
@@ -749,11 +771,11 @@ function saveGame() {
 }
 
 function recalcPlayerStats(fullHeal) {
-  const lv = LEVELS[player.level - 1] || LEVELS[LEVELS.length - 1];
+  const lv = LEVELS[player.level - 1] || LEVELS[LEVELS.length - 1] || FALLBACK_LEVELS[0];
   const orig = ORIGINS.find(o => o.id === player.originId) || ORIGINS[0];
   let bonusHp = 0, bonusMp = 0, bonusAtk = 0, bonusDef = 0;
 
-  Object.values(player.equip).forEach(eq => {
+  Object.values(player.equip || {}).forEach(eq => {
     if (!eq) return;
     const def = getItemDef(eq.id);
     if (!def) return;
@@ -763,10 +785,10 @@ function recalcPlayerStats(fullHeal) {
     bonusDef += def.bonus_defense || 0;
   });
 
-  player.maxHp = Math.round(lv.hp * (1 + orig.hpPct)) + bonusHp;
-  player.maxMp = Math.round(lv.mp * (1 + orig.mpPct)) + bonusMp;
-  player.attack = Math.round(lv.attack * (1 + orig.atkPct)) + bonusAtk;
-  player.defense = Math.round(lv.defense * (1 + orig.defPct)) + bonusDef;
+  player.maxHp = Math.max(1, Math.round((lv.hp || 120) * (1 + orig.hpPct)) + bonusHp);
+  player.maxMp = Math.max(1, Math.round((lv.mp || 60) * (1 + orig.mpPct)) + bonusMp);
+  player.attack = Math.max(1, Math.round((lv.attack || 20) * (1 + orig.atkPct)) + bonusAtk);
+  player.defense = Math.max(0, Math.round((lv.defense || 10) * (1 + orig.defPct)) + bonusDef);
 
   if (fullHeal) {
     player.hp = player.maxHp;
@@ -788,7 +810,7 @@ function enterGameWorld() {
 
 async function loadRegion(regionId) {
   world.regionId = regionId;
-  const reg = REGIONS.find(r => r.region_id === regionId) || REGIONS[0];
+  const reg = REGIONS.find(r => r.region_id === regionId) || REGIONS[0] || FALLBACK_REGIONS[0];
   document.getElementById('minimap-zone-name').textContent = `${reg.name} (Vùng ${regionId})`;
 
   const regMonsters = MONSTERS_DB.filter(m => m.region_id === regionId);
@@ -802,23 +824,20 @@ async function loadRegion(regionId) {
   world.projectiles = [];
   world.effects = [];
 
-  // Spawn friendly NPCs in Region 1 (Thanh Ngưu Thôn)
   if (regionId === 1) {
     const villageNpcs = [
-      { id: 'npc_truong_thon', name: 'Trưởng Thôn', role: 'quest', x: 1220, y: 1220, hd: 'npc_hd_a_row0' },
-      { id: 'npc_thay_thuoc', name: 'Dược Sư', role: 'shop', x: 1520, y: 1230, hd: 'npc_hd_a_row1' },
-      { id: 'npc_tho_ren', name: 'Thợ Rèn Thần Binh', role: 'shop', x: 1120, y: 1350, hd: 'npc_hd_a_row2' },
-      { id: 'npc_dich_chuyen', name: 'Sứ Giả Truyền Tống', role: 'portal', x: 1620, y: 1340, hd: 'npc_hd_b_row0' }
+      { id: 'npc_truong_thon', name: 'Trưởng Thôn', role: 'quest', x: 1220, y: 1220 },
+      { id: 'npc_thay_thuoc', name: 'Dược Sư', role: 'shop', x: 1520, y: 1230 },
+      { id: 'npc_tho_ren', name: 'Thợ Rèn Thần Binh', role: 'shop', x: 1120, y: 1350 },
+      { id: 'npc_dich_chuyen', name: 'Sứ Giả Truyền Tống', role: 'portal', x: 1620, y: 1340 }
     ];
     world.npcs = villageNpcs.map(n => ({ ...n, frame: 0, timer: 0 }));
   } else {
-    // Portal NPC near spawn in outer realms
     world.npcs = [
-      { id: 'npc_dich_chuyen', name: 'Trận Pháp Hồi Thành', role: 'portal', x: 1240, y: 1360, hd: 'npc_hd_b_row0', frame: 0, timer: 0 }
+      { id: 'npc_dich_chuyen', name: 'Trận Pháp Hồi Thành', role: 'portal', x: 1240, y: 1360, frame: 0, timer: 0 }
     ];
   }
 
-  // Spawn normal monsters across 4 hunting grounds + 1 Boss in northern arena
   const normals = regMonsters.filter(m => !m.is_boss);
   const boss = regMonsters.find(m => m.is_boss);
   const camps = [
@@ -828,14 +847,16 @@ async function loadRegion(regionId) {
     { cx: 2020, cy: 560 }
   ];
 
-  camps.forEach((camp, cIdx) => {
-    for (let i = 0; i < 4; i++) {
-      const tpl = normals[(cIdx + i) % normals.length];
-      const ox = (Math.random() - 0.5) * 260;
-      const oy = (Math.random() - 0.5) * 190;
-      world.monsters.push(createMonsterInstance(tpl, camp.cx + ox, camp.cy + oy));
-    }
-  });
+  if (normals.length > 0) {
+    camps.forEach((camp, cIdx) => {
+      for (let i = 0; i < 4; i++) {
+        const tpl = normals[(cIdx + i) % normals.length];
+        const ox = (Math.random() - 0.5) * 260;
+        const oy = (Math.random() - 0.5) * 190;
+        world.monsters.push(createMonsterInstance(tpl, camp.cx + ox, camp.cy + oy));
+      }
+    });
+  }
 
   if (boss) {
     world.monsters.push(createMonsterInstance(boss, 1376, 290));
@@ -851,8 +872,8 @@ function createMonsterInstance(tpl, x, y) {
     spawnX: x,
     spawnY: y,
     x, y,
-    hp: tpl.hp,
-    maxHp: tpl.hp,
+    hp: tpl.hp || 100,
+    maxHp: tpl.hp || 100,
     state: 'idle',
     facing: 'left',
     frame: 0,
@@ -864,6 +885,7 @@ function createMonsterInstance(tpl, x, y) {
 
 function addToast(msg) {
   const box = document.getElementById('log-toast');
+  if (!box) return;
   const el = document.createElement('div');
   el.className = 'toast-line';
   el.textContent = msg;
@@ -877,12 +899,11 @@ function spawnFloatText(x, y, text, color = '#fff') {
 }
 
 function spawnEffect(fxId, x, y, scale = 1.0) {
-  const meta = MANIFEST.effects[fxId];
+  const meta = MANIFEST.effects && MANIFEST.effects[fxId];
   if (!meta) return;
-  world.effects.push({ fxId, x, y, scale, frame: 0, timer: 0, maxFrames: meta.frames });
+  world.effects.push({ fxId, x, y, scale, frame: 0, timer: 0, maxFrames: meta.frames || 6 });
 }
 
-// Combat & Skills
 function triggerAttack() {
   if (!player || player.atkCooldown > 0) return;
   player.meditating = false;
@@ -902,7 +923,6 @@ function triggerAttack() {
   });
   spawnEffect('fx_kiem_quang', player.x + (player.dir === 'left' ? -36 : 36), player.y - 24, 0.85);
   if (hitCount === 0) {
-    // Launch small sword wave toward facing dir
     const ang = dirToAngle(player.dir);
     world.projectiles.push({
       x: player.x, y: player.y - 24,
@@ -917,7 +937,7 @@ function castSkill(slot) {
   if (!player) return;
   player.meditating = false;
   if (slot === 1) {
-    if (player.sk1Cooldown > 0) return addToast('Vạn Kiếm Quy Tông đang hồi chiêu!');
+    if (player.sk1Cooldown > 0) return addToast('Kiếm Khí đang hồi chiêu!');
     const cost = Math.max(10, Math.round(player.maxMp * 0.14));
     if (player.mp < cost) return addToast('Không đủ Linh Lực!');
     player.mp -= cost;
@@ -936,7 +956,7 @@ function castSkill(slot) {
       });
     }
   } else if (slot === 2) {
-    if (player.sk2Cooldown > 0) return addToast('Cửu Tiêu Thần Lôi đang hồi chiêu!');
+    if (player.sk2Cooldown > 0) return addToast('Thiên Lôi đang hồi chiêu!');
     const cost = Math.max(18, Math.round(player.maxMp * 0.24));
     if (player.mp < cost) return addToast('Không đủ Linh Lực!');
     player.mp -= cost;
@@ -998,7 +1018,8 @@ function findNearestMonster(maxDist = 9999) {
 }
 
 function damageMonster(m, rawDmg, color) {
-  const dmg = Math.max(1, Math.round(rawDmg - m.tpl.defense * 0.45 + (Math.random() * 0.2 - 0.1) * rawDmg));
+  const def = m.tpl.defense || 0;
+  const dmg = Math.max(1, Math.round(rawDmg - def * 0.45 + (Math.random() * 0.2 - 0.1) * rawDmg));
   m.hp -= dmg;
   spawnFloatText(m.x, m.y - (m.tpl.is_boss ? 90 : 42), `-${dmg}`, color);
   if (m.hp <= 0) {
@@ -1013,20 +1034,23 @@ function damageMonster(m, rawDmg, color) {
 function onMonsterKilled(m) {
   const tpl = m.tpl;
   const orig = ORIGINS.find(o => o.id === player.originId) || ORIGINS[0];
-  const expGain = Math.round(tpl.exp_reward * (orig.id === 'linh_tu' ? 1.1 : 1.0));
+  const expGain = Math.round((tpl.exp_reward || 15) * (orig.id === 'linh_tu' ? 1.1 : 1.0));
   gainExp(expGain);
 
-  const nl = tpl.ngan_luong_min + Math.floor(Math.random() * (tpl.ngan_luong_max - tpl.ngan_luong_min + 1));
+  const nlMin = tpl.ngan_luong_min || 5;
+  const nlMax = tpl.ngan_luong_max || 15;
+  const nl = nlMin + Math.floor(Math.random() * (nlMax - nlMin + 1));
   player.nganLuong += nl;
   spawnFloatText(m.x, m.y - 24, `+${expGain} Tu Vi | +${nl} NL`, '#fde047');
 
-  if (Math.random() * 100 < tpl.linh_thach_chance_pct) {
-    const lt = tpl.linh_thach_min + Math.floor(Math.random() * (tpl.linh_thach_max - tpl.linh_thach_min + 1));
+  if (Math.random() * 100 < (tpl.linh_thach_chance_pct || 0)) {
+    const ltMin = tpl.linh_thach_min || 1;
+    const ltMax = tpl.linh_thach_max || 3;
+    const lt = ltMin + Math.floor(Math.random() * (ltMax - ltMin + 1));
     player.linhThach += lt;
     addToast(`Nhặt được ${lt} Linh Thạch từ ${tpl.name}!`);
   }
 
-  // Drop table items
   (tpl.drop_table || []).forEach(entry => {
     if (Math.random() * 100 < entry.chance_pct) {
       const qty = entry.min + Math.floor(Math.random() * (entry.max - entry.min + 1));
@@ -1036,7 +1060,6 @@ function onMonsterKilled(m) {
     }
   });
 
-  // Equipment drop
   if (Math.random() * 100 < (tpl.equip_drop_pct || 0)) {
     const rarities = ['thuong', 'hiem', 'cuc_pham', 'truyen_thuyet'];
     const minIdx = Math.max(0, rarities.indexOf(tpl.equip_min_rarity || 'thuong'));
@@ -1047,7 +1070,7 @@ function onMonsterKilled(m) {
     if (pool.length > 0) {
       const eq = pool[Math.floor(Math.random() * pool.length)];
       addItemToBag(eq.id, 1);
-      addToast(`✨ Rơi trang bị [${eq.rarity_name}]: ${eq.name}!`);
+      addToast(`✨ Rơi trang bị [${eq.rarity_name || eq.rarity}]: ${eq.name}!`);
     }
   }
   saveGame();
@@ -1104,7 +1127,6 @@ function attemptBreakthrough() {
   openModal('realm');
 }
 
-// Inventory & Equipment
 function addItemToBag(itemId, qty = 1) {
   const def = getItemDef(itemId);
   if (!def) return;
@@ -1123,7 +1145,7 @@ function equipItem(uid, silent = false) {
   const def = getItemDef(entry.id);
   if (!def || def.type !== 'equipment') return;
 
-  const slot = def.slot;
+  const slot = def.slot || 'weapon';
   const oldEq = player.equip[slot];
   player.bag.splice(idx, 1);
   if (oldEq) player.bag.push(oldEq);
@@ -1173,10 +1195,10 @@ function drawItemIconToCanvas(canvas, iconKey) {
   const ctx = canvas.getContext('2d');
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   const sheet = IMG_CACHE['assets/icons/items_spritesheet.png'];
-  const info = ITEMS_SHEET.icons[iconKey];
+  const info = ITEMS_SHEET.icons && ITEMS_SHEET.icons[iconKey];
   if (!sheet || !info) return;
   ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(sheet, info.x, info.y, 48, 48, 0, 0, canvas.width, canvas.height);
+  ctx.drawImage(sheet, info.x || 0, info.y || 0, info.w || 48, info.h || 48, 0, 0, canvas.width, canvas.height);
 }
 
 function renderQuickBar() {
@@ -1202,7 +1224,6 @@ function renderQuickBar() {
   });
 }
 
-// Modals: Realm, Bag, Shop, Map
 function openModal(type) {
   const bd = document.getElementById('modal-backdrop');
   const title = document.getElementById('modal-title');
@@ -1210,14 +1231,14 @@ function openModal(type) {
   bd.style.display = 'flex';
 
   if (type === 'realm') {
-    const curLv = LEVELS[player.level - 1];
+    const curLv = LEVELS[player.level - 1] || FALLBACK_LEVELS[0];
     const nextLv = LEVELS[player.level] || curLv;
     title.textContent = '⚡ Cảnh Giới Tu Luyện & Độ Kiếp';
     body.innerHTML = `
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
         <div class="equip-panel">
           <div class="cs-sec-title">Cảnh Giới Hiện Tại</div>
-          <div style="font-size:18px;font-weight:800;color:#ffd97d;margin-bottom:6px;">${curLv.full_name} (Cấp ${curLv.level}/81)</div>
+          <div style="font-size:18px;font-weight:800;color:#ffd97d;margin-bottom:6px;">${curLv.full_name} (Cấp ${curLv.level}/${LEVELS.length})</div>
           <div class="stat-line"><span>Tu Vi</span><span>${player.exp} / ${curLv.exp_to_next}</span></div>
           <div class="stat-line"><span>Sinh Lực Tối Đa</span><span>${player.maxHp}</span></div>
           <div class="stat-line"><span>Linh Lực Tối Đa</span><span>${player.maxMp}</span></div>
@@ -1303,13 +1324,13 @@ function openModal(type) {
       <div class="map-grid">
         ${shopItems.map(it => {
           const useStone = it.rarity === 'hiem';
-          const price = useStone ? Math.max(5, Math.round(it.buy_price / 15)) : it.buy_price;
+          const price = useStone ? Math.max(5, Math.round((it.buy_price || 75) / 15)) : (it.buy_price || 20);
           return `<div class="map-card">
             <div style="display:flex;gap:8px;align-items:center;">
               <canvas id="sh-c-${it.id}" width="48" height="48" style="width:40px;height:40px;background:#120906;border-radius:6px"></canvas>
               <div>
                 <div style="font-size:13px;font-weight:700;color:#ffe08a">${it.name}</div>
-                <div style="font-size:11px;color:#cbb28c">${it.description}</div>
+                <div style="font-size:11px;color:#cbb28c">${it.description || ''}</div>
               </div>
             </div>
             <button class="act-small" onclick="buyShopItem('${it.id}', ${price}, ${useStone})">Mua (${price} ${useStone ? 'Linh Thạch' : 'Ngân Lượng'})</button>
@@ -1322,7 +1343,7 @@ function openModal(type) {
       if (c) drawItemIconToCanvas(c, it.icon);
     });
   } else if (type === 'map') {
-    title.textContent = '🗺️ Truyền Tống Trận — Cửu Đại Bí Cảnh';
+    title.textContent = '🗺️ Truyền Tống Trận — Bí Cảnh';
     body.innerHTML = `
       <div class="map-grid">
         ${REGIONS.map(r => `
@@ -1350,16 +1371,16 @@ function inspectBagItem(uid) {
   if (!def || !box) return;
   let statsHtml = '';
   if (def.type === 'equipment') {
-    statsHtml = `<div>Công Kích: +${def.bonus_attack} | Phòng Thủ: +${def.bonus_defense} | HP: +${def.bonus_hp} | MP: +${def.bonus_mp}</div>`;
+    statsHtml = `<div>Công Kích: +${def.bonus_attack || 0} | Phòng Thủ: +${def.bonus_defense || 0} | HP: +${def.bonus_hp || 0} | MP: +${def.bonus_mp || 0}</div>`;
   }
   box.innerHTML = `
-    <div style="font-weight:800;color:#ffd97d;font-size:14px;">${def.name} <span style="font-size:11px;color:#67e8f9">[${def.rarity_name} - Bậc ${def.tier}]</span></div>
-    <div style="color:#d6be96;margin:4px 0;">${def.description}</div>
+    <div style="font-weight:800;color:#ffd97d;font-size:14px;">${def.name} <span style="font-size:11px;color:#67e8f9">[${def.rarity_name || def.rarity || 'Thường'} - Bậc ${def.tier || 1}]</span></div>
+    <div style="color:#d6be96;margin:4px 0;">${def.description || ''}</div>
     ${statsHtml}
     <div class="btn-row">
       ${def.type === 'equipment' ? `<button class="act-small" onclick="equipItem('${uid}')">Trang Bị</button>` : ''}
       ${def.type === 'consumable' ? `<button class="act-small" onclick="useConsumable('${uid}'); openModal('bag');">Sử Dụng</button>` : ''}
-      <button class="act-small danger" onclick="sellBagItem('${uid}')">Bán (+${def.sell_price} NL)</button>
+      <button class="act-small danger" onclick="sellBagItem('${uid}')">Bán (+${def.sell_price || 5} NL)</button>
     </div>
   `;
 }
@@ -1369,7 +1390,7 @@ function sellBagItem(uid) {
   if (idx === -1) return;
   const entry = player.bag[idx];
   const def = getItemDef(entry.id);
-  player.nganLuong += (def ? def.sell_price : 5);
+  player.nganLuong += (def ? (def.sell_price || 5) : 5);
   entry.qty--;
   if (entry.qty <= 0) player.bag.splice(idx, 1);
   renderQuickBar();
@@ -1386,7 +1407,7 @@ function buyShopItem(itemId, price, useStone) {
   }
   addItemToBag(itemId, 1);
   const def = getItemDef(itemId);
-  addToast(`Đã mua ${def.name}!`);
+  if (def) addToast(`Đã mua ${def.name}!`);
   openModal('shop');
 }
 
@@ -1394,10 +1415,9 @@ function closeModal() {
   document.getElementById('modal-backdrop').style.display = 'none';
 }
 
-// Main Game Loop
 let lastGameTime = 0;
 function gameLoop(ts) {
-  const dt = Math.min(0.05, (ts - lastGameTime) / 1000 || 0.016);
+  const dt = Math.min(0.05, ((ts - lastGameTime) / 1000) || 0.016);
   lastGameTime = ts;
 
   updateWorld(dt);
@@ -1413,7 +1433,6 @@ function updateWorld(dt) {
   player.sk1Cooldown = Math.max(0, player.sk1Cooldown - dt);
   player.sk2Cooldown = Math.max(0, player.sk2Cooldown - dt);
 
-  // Movement input
   let mx = 0, my = 0;
   if (keys['KeyW'] || keys['ArrowUp']) my -= 1;
   if (keys['KeyS'] || keys['ArrowDown']) my += 1;
@@ -1421,7 +1440,6 @@ function updateWorld(dt) {
   if (keys['KeyD'] || keys['ArrowRight']) mx += 1;
   if (joyVec.active) { mx = joyVec.x; my = joyVec.y; }
 
-  // Auto-farm AI
   if (world.autoFarm && mx === 0 && my === 0) {
     const target = findNearestMonster(1600);
     if (target) {
@@ -1470,18 +1488,16 @@ function updateWorld(dt) {
     }
   }
 
-  // Player animation frames
   const realmTier = Math.min(9, Math.ceil(player.level / 9));
   const sheetId = getCharSheetId(player.gender, realmTier);
-  const pMeta = MANIFEST.characters[sheetId];
-  const pAnim = pMeta.anims[player.anim] || pMeta.anims.idle;
+  const pMeta = MANIFEST.characters && MANIFEST.characters[sheetId];
+  const pAnim = getAnimInfo(pMeta, player.anim);
   player.frameTimer += dt;
   if (player.frameTimer >= 0.1) {
     player.frameTimer = 0;
     player.frame = (player.frame + 1) % pAnim.frames;
   }
 
-  // Update NPCs
   world.npcs.forEach(n => {
     n.timer += dt;
     if (n.timer >= 0.22) {
@@ -1490,12 +1506,12 @@ function updateWorld(dt) {
     }
   });
 
-  // Update Monsters
   world.monsters.forEach(m => {
-    const mMeta = MANIFEST.monsters[m.tpl.id];
+    const mMeta = MANIFEST.monsters && MANIFEST.monsters[m.tpl.id];
+    const deathInfo = mMeta && mMeta.anims && mMeta.anims.death;
     if (m.hp <= 0) {
       m.deadTimer -= dt;
-      if (mMeta && mMeta.anims.death && m.frame < mMeta.anims.death.frames - 1) {
+      if (deathInfo && m.frame < (deathInfo.frames || 4) - 1) {
         m.frameTimer += dt;
         if (m.frameTimer >= 0.15) { m.frameTimer = 0; m.frame++; }
       }
@@ -1527,7 +1543,7 @@ function updateWorld(dt) {
         m.state = 'attack';
         if (m.atkCd <= 0) {
           m.atkCd = m.tpl.is_boss ? 1.3 : 1.6;
-          const dmg = Math.max(1, Math.round(m.tpl.attack - player.defense * 0.5));
+          const dmg = Math.max(1, Math.round((m.tpl.attack || 10) - player.defense * 0.5));
           player.hp = Math.max(0, player.hp - dmg);
           player.meditating = false;
           spawnFloatText(player.x, player.y - 45, `-${dmg}`, '#f87171');
@@ -1544,7 +1560,7 @@ function updateWorld(dt) {
       m.state = 'idle';
     }
 
-    const animObj = (mMeta && mMeta.anims[m.state]) || (mMeta && mMeta.anims.idle) || { frames: 4 };
+    const animObj = getAnimInfo(mMeta, m.state);
     m.frameTimer += dt;
     if (m.frameTimer >= 0.14) {
       m.frameTimer = 0;
@@ -1552,7 +1568,6 @@ function updateWorld(dt) {
     }
   });
 
-  // Update Projectiles
   for (let i = world.projectiles.length - 1; i >= 0; i--) {
     const p = world.projectiles[i];
     p.x += p.vx * dt;
@@ -1569,7 +1584,6 @@ function updateWorld(dt) {
     if (hit || p.life <= 0) world.projectiles.splice(i, 1);
   }
 
-  // Update Effects
   for (let i = world.effects.length - 1; i >= 0; i--) {
     const ef = world.effects[i];
     ef.timer += dt;
@@ -1580,7 +1594,6 @@ function updateWorld(dt) {
     }
   }
 
-  // Update Floating Texts
   for (let i = world.floats.length - 1; i >= 0; i--) {
     const f = world.floats[i];
     f.y -= 36 * dt;
@@ -1592,26 +1605,23 @@ function updateWorld(dt) {
 function renderWorld() {
   const canvas = document.getElementById('game-canvas');
   if (canvas.width !== window.innerWidth || canvas.height !== window.innerHeight) {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    canvas.width = Math.max(1, window.innerWidth);
+    canvas.height = Math.max(1, window.innerHeight);
   }
   const ctx = canvas.getContext('2d');
   ctx.imageSmoothingEnabled = false;
 
-  // Camera follow
-  world.camX = Math.max(0, Math.min(world.width - canvas.width, player.x - canvas.width * 0.5));
-  world.camY = Math.max(0, Math.min(world.height - canvas.height, player.y - canvas.height * 0.5));
+  world.camX = Math.max(0, Math.min(Math.max(0, world.width - canvas.width), player.x - canvas.width * 0.5));
+  world.camY = Math.max(0, Math.min(Math.max(0, world.height - canvas.height), player.y - canvas.height * 0.5));
 
   ctx.save();
   ctx.translate(-Math.round(world.camX), -Math.round(world.camY));
 
-  // Draw Map Background
-  const mapKey = Object.keys(MAPS_META).find(k => MAPS_META[k].region_id === world.regionId);
+  const mapKey = Object.keys(MAPS_META || {}).find(k => MAPS_META[k] && MAPS_META[k].region_id === world.regionId);
   const mapImg = mapKey ? IMG_CACHE[`assets/maps/${MAPS_META[mapKey].file}`] : null;
-  if (mapImg) {
+  if (mapImg && mapImg.width > 0) {
     ctx.drawImage(mapImg, 0, 0, world.width, world.height);
   } else {
-    // Region 1 Thanh Ngưu Thôn procedural jade-grass & stone-path ground
     ctx.fillStyle = '#254229';
     ctx.fillRect(0, 0, world.width, world.height);
     ctx.fillStyle = '#315434';
@@ -1620,7 +1630,6 @@ function renderWorld() {
         if (((gx + gy) / 64) % 2 === 0) ctx.fillRect(gx, gy, 64, 64);
       }
     }
-    // Stone village plaza & paths
     ctx.fillStyle = '#6b5e4c';
     ctx.fillRect(1050, 1160, 660, 280);
     ctx.fillRect(1310, 240, 132, 940);
@@ -1631,7 +1640,6 @@ function renderWorld() {
     ctx.strokeRect(1050, 1160, 660, 280);
   }
 
-  // Collect all Y-sorted entities (NPCs, Monsters, Player)
   const renderList = [];
   world.npcs.forEach(n => renderList.push({ type: 'npc', y: n.y, obj: n }));
   world.monsters.forEach(m => renderList.push({ type: 'monster', y: m.y, obj: m }));
@@ -1644,27 +1652,29 @@ function renderWorld() {
     else if (item.type === 'player') drawPlayer(ctx, item.obj);
   });
 
-  // Draw Projectiles & Effects
   world.projectiles.forEach(p => {
-    const meta = MANIFEST.effects[p.fxId];
+    const meta = MANIFEST.effects && MANIFEST.effects[p.fxId];
     const img = IMG_CACHE[`assets/effects/${p.fxId}/${p.fxId}_spritesheet.png`];
-    if (meta && img) {
-      const f = Math.floor(performance.now() / 60) % meta.frames;
-      ctx.drawImage(img, f * meta.cell_w, 0, meta.cell_w, meta.cell_h, p.x - 48, p.y - 48, 96, 96);
+    if (meta && img && img.width > 0) {
+      const cw = meta.cell_w || 64;
+      const ch = meta.cell_h || 64;
+      const f = Math.floor(performance.now() / 60) % Math.max(1, meta.frames || 4);
+      ctx.drawImage(img, f * cw, 0, cw, ch, p.x - 48, p.y - 48, 96, 96);
     }
   });
 
   world.effects.forEach(ef => {
-    const meta = MANIFEST.effects[ef.fxId];
+    const meta = MANIFEST.effects && MANIFEST.effects[ef.fxId];
     const img = IMG_CACHE[`assets/effects/${ef.fxId}/${ef.fxId}_spritesheet.png`];
-    if (meta && img) {
-      const dw = meta.cell_w * ef.scale;
-      const dh = meta.cell_h * ef.scale;
-      ctx.drawImage(img, ef.frame * meta.cell_w, 0, meta.cell_w, meta.cell_h, ef.x - dw * 0.5, ef.y - dh * 0.5, dw, dh);
+    if (meta && img && img.width > 0) {
+      const cw = meta.cell_w || 64;
+      const ch = meta.cell_h || 64;
+      const dw = cw * ef.scale;
+      const dh = ch * ef.scale;
+      ctx.drawImage(img, ef.frame * cw, 0, cw, ch, ef.x - dw * 0.5, ef.y - dh * 0.5, dw, dh);
     }
   });
 
-  // Floating damage & loot texts
   ctx.font = 'bold 14px sans-serif';
   ctx.textAlign = 'center';
   world.floats.forEach(f => {
@@ -1679,13 +1689,15 @@ function renderWorld() {
 }
 
 function drawNPC(ctx, n) {
-  const meta = MANIFEST.npcs[n.id];
+  const meta = MANIFEST.npcs && MANIFEST.npcs[n.id];
   const img = IMG_CACHE[`assets/npcs/${n.id}/${n.id}_spritesheet.png`];
-  if (meta && img) {
+  if (meta && img && img.width > 0) {
+    const cw = meta.cell_w || 64;
+    const ch = meta.cell_h || 64;
     const scale = 1.45;
-    const dw = meta.cell_w * scale;
-    const dh = meta.cell_h * scale;
-    ctx.drawImage(img, (n.frame % 4) * meta.cell_w, 0, meta.cell_w, meta.cell_h, n.x - dw * 0.5, n.y - dh + 8, dw, dh);
+    const dw = cw * scale;
+    const dh = ch * scale;
+    ctx.drawImage(img, (n.frame % 4) * cw, 0, cw, ch, n.x - dw * 0.5, n.y - dh + 8, dw, dh);
   }
   ctx.font = 'bold 12px sans-serif';
   ctx.textAlign = 'center';
@@ -1694,21 +1706,24 @@ function drawNPC(ctx, n) {
 }
 
 function drawMonster(ctx, m) {
-  const meta = MANIFEST.monsters[m.tpl.id];
+  const meta = MANIFEST.monsters && MANIFEST.monsters[m.tpl.id];
   const img = IMG_CACHE[`assets/monsters/${m.tpl.id}/${m.tpl.id}_spritesheet.png`];
-  if (!meta || !img) return;
-
-  const animObj = meta.anims[m.state] || meta.anims.idle;
+  const animObj = getAnimInfo(meta, m.state);
   const scale = m.tpl.is_boss ? 1.15 : 1.35;
-  const dw = meta.cell_w * scale;
-  const dh = meta.cell_h * scale;
+  const dw = animObj.cellW * scale;
+  const dh = animObj.cellH * scale;
 
-  ctx.save();
-  ctx.translate(m.x, m.y);
-  const needFlip = (meta.facing === 'left' && m.facing === 'right') || (meta.facing === 'right' && m.facing === 'left');
-  if (needFlip) ctx.scale(-1, 1);
-  ctx.drawImage(img, m.frame * meta.cell_w, animObj.row * meta.cell_h, meta.cell_w, meta.cell_h, -dw * 0.5, -dh + 10, dw, dh);
-  ctx.restore();
+  if (img && img.width > 0) {
+    ctx.save();
+    ctx.translate(m.x, m.y);
+    const needFlip = (meta && meta.facing === 'left' && m.facing === 'right') || (meta && meta.facing === 'right' && m.facing === 'left');
+    if (needFlip) ctx.scale(-1, 1);
+    const maxCols = Math.max(1, Math.floor(img.width / animObj.cellW));
+    const col = m.frame % maxCols;
+    const sy = Math.min(img.height - animObj.cellH, Math.max(0, animObj.row * animObj.cellH));
+    ctx.drawImage(img, col * animObj.cellW, sy, animObj.cellW, animObj.cellH, -dw * 0.5, -dh + 10, dw, dh);
+    ctx.restore();
+  }
 
   if (m.hp > 0) {
     const barW = m.tpl.is_boss ? 110 : 54;
@@ -1728,22 +1743,24 @@ function drawMonster(ctx, m) {
 function drawPlayer(ctx, p) {
   const realmTier = Math.min(9, Math.ceil(p.level / 9));
   const sheetId = getCharSheetId(p.gender, realmTier);
-  const meta = MANIFEST.characters[sheetId];
+  const meta = MANIFEST.characters && MANIFEST.characters[sheetId];
   const img = IMG_CACHE[`assets/characters/${sheetId}/${sheetId}_spritesheet.png`];
-  const animObj = meta.anims[p.anim] || meta.anims.idle;
+  const animObj = getAnimInfo(meta, p.anim);
 
-  // Ground shadow
   ctx.fillStyle = 'rgba(0,0,0,0.42)';
   ctx.beginPath();
   ctx.ellipse(p.x, p.y + 4, 22, 8, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  if (img) {
+  if (img && img.width > 0) {
     const scale = 1.35;
-    const dw = meta.cell_w * scale;
-    const dh = meta.cell_h * scale;
+    const dw = animObj.cellW * scale;
+    const dh = animObj.cellH * scale;
+    const maxCols = Math.max(1, Math.floor(img.width / animObj.cellW));
+    const col = p.frame % maxCols;
+    const sy = Math.min(img.height - animObj.cellH, Math.max(0, animObj.row * animObj.cellH));
     const floatOffset = p.flyingSword ? -16 + Math.sin(performance.now() * 0.008) * 5 : 0;
-    ctx.drawImage(img, p.frame * meta.cell_w, animObj.row * meta.cell_h, meta.cell_w, meta.cell_h, p.x - dw * 0.5, p.y - dh + 12 + floatOffset, dw, dh);
+    ctx.drawImage(img, col * animObj.cellW, sy, animObj.cellW, animObj.cellH, p.x - dw * 0.5, p.y - dh + 12 + floatOffset, dw, dh);
   }
 
   ctx.font = 'bold 12px sans-serif';
@@ -1778,7 +1795,7 @@ function renderMinimap() {
 
 function updateHUD() {
   if (!player) return;
-  const lv = LEVELS[player.level - 1] || LEVELS[LEVELS.length - 1];
+  const lv = LEVELS[player.level - 1] || LEVELS[LEVELS.length - 1] || FALLBACK_LEVELS[0];
   document.getElementById('hud-name').textContent = player.name;
   document.getElementById('hud-realm').textContent = lv.full_name;
   document.getElementById('hud-hp-bar').style.width = `${(player.hp / player.maxHp) * 100}%`;
@@ -1790,20 +1807,18 @@ function updateHUD() {
   document.getElementById('hud-nl').textContent = `🪙 ${player.nganLuong} Ngân Lượng`;
   document.getElementById('hud-lt').textContent = `💎 ${player.linhThach} Linh Thạch`;
 
-  // Portrait
   const pc = document.getElementById('portrait-canvas');
   const pctx = pc.getContext('2d');
   pctx.clearRect(0, 0, 64, 64);
   const realmTier = Math.min(9, Math.ceil(player.level / 9));
   const sheetId = getCharSheetId(player.gender, realmTier);
   const img = IMG_CACHE[`assets/characters/${sheetId}/${sheetId}_spritesheet.png`];
-  if (img) {
+  if (img && img.width > 0) {
     pctx.imageSmoothingEnabled = false;
     pctx.drawImage(img, 18, 12, 60, 60, 0, 0, 64, 64);
   }
 }
 
-// Keyboard & Joystick controls
 window.addEventListener('keydown', e => {
   keys[e.code] = true;
   if (e.code === 'Space' || e.code === 'KeyJ') triggerAttack();
@@ -1837,7 +1852,6 @@ function handleJoyMove(e) {
   joyVec.y = dy / maxR;
 }
 
-// Click NPC interaction on canvas
 document.getElementById('game-canvas').addEventListener('pointerdown', e => {
   if (!player) return;
   const wx = e.clientX + world.camX;
